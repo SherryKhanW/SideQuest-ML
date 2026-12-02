@@ -6,7 +6,7 @@ optional vibes (kids, outdoors, nightlife), types or cuisines and accessibility 
 preferences among **clusters of similar outings** and deals one **shared 10-card deck**. Every card respects
 everyone's limits and is open at that time, and every member gets cards that suit them. After swiping,
 `pick_winner` returns the most-liked place (`group.py`). Everything here is fitting, evaluation and offline
-testing; `output/app/` is the package the app will use.
+testing. Only the fitted model output goes to the app (`export_for_app.py`).
 
 **Result:** K-means with **k = 25**, category weight 1.5, fitted on 36,352 NYC places. The model is
 `output/model_v1.json` (25 centroids × 21 features). On 575 realistic user queries, it returns 9.6 of the
@@ -33,7 +33,7 @@ models/places_kmeans_v1/run_all.sh                       # about 20 minutes, mos
 | 7 | `compare_group.py` | `output/group_comparison.csv`: group decks vs naive approaches, 500 rooms |
 | 8 | `compare_baselines.py` | `output/baseline_comparison.csv`, `output/baseline_comparison_queries.csv` |
 | 9 | `simulate_group_swipes.py` | `output/group_swipe_simulation*.csv` (synthetic) |
-| 10 | `export_for_app.py` | `output/app/`: the package for the app |
+| 10 | `export_for_app.py` | copies `model_v1.json` + `feature_spec.json` into the app repo's `model/` |
 
 To try your own input:
 
@@ -213,19 +213,15 @@ privately gives a `Member(max_price, categories, toggles, types, cuisines, needs
 
 `category_config.py` defines the curated type groups per category, the 19 cuisine groups, the filters (with `v1: true` for those the v1 app shows) and the card fields. It exports `output/category_filters.json`.
 
-### Package for the app (`export_for_app.py`)
+### Export to the app (`export_for_app.py`)
 
-`output/app/` holds exactly what integration copies into the SideQuest app. **Fitted model:**
-- `model/model_v1.json` (centroids),
-- `model/feature_spec.json`,
-- `model/category_filters.json`.
+This repo holds no application code. `export_for_app.py` copies only the fitted model output into the SideQuest app
+repo's `model/` folder:
+- `model_v1.json` (the 25 centroids),
+- `feature_spec.json` (feature order and the means used for missing values).
 
-**Decision logic:**
-- `engine/` (`features.py`, `recommend.py`, `group.py`, `category_config.py`),
-- `data/places_catalog.parquet`,
-- a README, and `example_room.py`, which runs a room from that folder alone.
-
-There's no fitting or evaluation code in the package.
+The app keeps its own inference-only `engine/`, which applies the centroids and the decision rules. It reads the
+place catalog from this repo's `data/places_v1.parquet` locally, and from Postgres on Railway.
 
 ## Value vs baselines
 
