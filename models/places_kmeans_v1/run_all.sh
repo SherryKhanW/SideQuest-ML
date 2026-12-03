@@ -13,4 +13,4 @@ PY="${PYTHON:-../../.venv/bin/python}"
 "$PY" compare_group.py                      # group decks vs naive approaches, 500 rooms (~7 min)
 "$PY" compare_baselines.py                  # v1 vs popularity list vs k=1
 "$PY" simulate_group_swipes.py              # v2 preview, synthetic groups
-"$PY" export_for_app.py                     # package for the app -> output/app/
+"$PY" export_for_app.py                     # fitted model output -> ../SideQuest/model/
