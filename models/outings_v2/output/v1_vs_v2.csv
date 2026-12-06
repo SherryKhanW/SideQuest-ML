@@ -1,0 +1,6 @@
+approach,cards,all_cover,member_cover,rooms_full_plan,worst_member_share,breaks_limit,over_someones_budget,people_over_per_place,max_levels_over,km_between,avg_rating,distinct_places,ms_median
+v1 single places,9.276,0.1804,0.5358,0.242,0.3512,0,0,0,0,,4.58,9.276,14.6
+v1 paired by user,4.674,0.4591,0.7532,0.594,0.5307,0,0,0,0,6.847,4.58,9.276,14.6
+popularity + nearest,7.072,0.6687,0.8511,0.786,0.675,0,0.2486,0.3137,0.6874,2.379,4.398,15.21,4.584
+k=1 + optimizer,6.984,0.798,0.9296,0.798,0.8027,0,0.3208,0.4,0.7194,1.611,4.586,14.12,20.54
+v2 outings,6.984,0.798,0.9296,0.798,0.8017,0,0.3165,0.3943,0.7134,1.68,4.555,14.05,20.31

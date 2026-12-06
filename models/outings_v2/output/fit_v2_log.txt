@@ -1,0 +1,20 @@
+575 feasible user queries (v1 had 575)
+w_loc=1.0 k= 25  recall@10=0.966  ARI=0.846  sil=0.471  SSE/k1=0.102  smallest=0.0001  [1s]
+w_loc=1.0 k= 40  recall@10=0.931  ARI=0.883  sil=0.470  SSE/k1=0.074  smallest=0.0038  [2s]
+w_loc=1.0 k= 60  recall@10=0.868  ARI=0.803  sil=0.405  SSE/k1=0.058  smallest=0.0015  [4s]
+w_loc=1.0 k= 80  recall@10=0.864  ARI=0.793  sil=0.344  SSE/k1=0.047  smallest=0.0015  [5s]
+w_loc=2.0 k= 25  recall@10=0.935  ARI=0.718  sil=0.377  SSE/k1=0.142  smallest=0.0055  [6s]
+w_loc=2.0 k= 40  recall@10=0.882  ARI=0.733  sil=0.366  SSE/k1=0.110  smallest=0.0053  [8s]
+w_loc=2.0 k= 60  recall@10=0.890  ARI=0.756  sil=0.313  SSE/k1=0.087  smallest=0.0038  [9s]
+w_loc=2.0 k= 80  recall@10=0.851  ARI=0.749  sil=0.314  SSE/k1=0.074  smallest=0.0021  [11s]
+w_loc=4.0 k= 25  recall@10=0.943  ARI=0.715  sil=0.322  SSE/k1=0.213  smallest=0.0054  [12s]
+w_loc=4.0 k= 40  recall@10=0.909  ARI=0.751  sil=0.278  SSE/k1=0.168  smallest=0.0046  [13s]
+w_loc=4.0 k= 60  recall@10=0.902  ARI=0.753  sil=0.288  SSE/k1=0.132  smallest=0.0033  [15s]
+w_loc=4.0 k= 80  recall@10=0.866  ARI=0.743  sil=0.288  SSE/k1=0.113  smallest=0.0019  [17s]
+w_loc=6.0 k= 25  recall@10=0.909  ARI=0.819  sil=0.285  SSE/k1=0.250  smallest=0.0135  [18s]
+w_loc=6.0 k= 40  recall@10=0.863  ARI=0.778  sil=0.282  SSE/k1=0.193  smallest=0.0072  [20s]
+w_loc=6.0 k= 60  recall@10=0.884  ARI=0.721  sil=0.276  SSE/k1=0.153  smallest=0.0032  [21s]
+w_loc=6.0 k= 80  recall@10=0.885  ARI=0.697  sil=0.262  SSE/k1=0.131  smallest=0.0024  [24s]
+
+selected: w_loc 1.0, k 40 (recall@10 0.931, ARI 0.883)
+wrote model_v2.json, sweep_v2.csv, cluster_profiles_v2.md  [24s]

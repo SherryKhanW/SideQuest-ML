@@ -1,0 +1,1982 @@
+{
+  "A wants a restaurant, B wants the outdoors (Brooklyn, Friday 7:30pm)": {
+    "room": {
+      "boroughs": [
+        "Brooklyn"
+      ],
+      "group_size": 2,
+      "when": "2026-12-04T19:30:00"
+    },
+    "members": [
+      {
+        "name": "A",
+        "max_price": 2,
+        "categories": [
+          "Restaurants"
+        ],
+        "toggles": [],
+        "types": {},
+        "cuisines": [],
+        "needs_wheelchair": false
+      },
+      {
+        "name": "B",
+        "max_price": 2,
+        "categories": [
+          "Parks & Outdoors"
+        ],
+        "toggles": [],
+        "types": {},
+        "cuisines": [],
+        "needs_wheelchair": false
+      }
+    ],
+    "model": "outings_v2",
+    "room_limits": {
+      "boroughs": [
+        "Brooklyn"
+      ],
+      "when": "Fri Dec 4, 7:30 PM",
+      "group_budget": "$$",
+      "open_for_at_least_minutes": 30,
+      "wheelchair_access": false
+    },
+    "members_joined": "2 of 2",
+    "deck": [
+      {
+        "stops": [
+          {
+            "id": "ChIJP0J9AE5bwokRwOAvtU84Xtk",
+            "name": "Khaosan",
+            "category": "Restaurants",
+            "type_group": "Restaurants",
+            "fields": {
+              "cuisine": "Southeast Asian",
+              "price_range": "$20\u201330 per person",
+              "rating": "4.9\u2605 (4,269)",
+              "neighborhood": "Brooklyn Heights, Brooklyn",
+              "open_until": "Open until 10:30 PM",
+              "inspection_grade": "Health grade A",
+              "summary": "Contemporary Thai eatery serving authentic cuisine and popular dishes like Pad Thai and mango sticky rice.",
+              "tags": [
+                "Outdoor seating",
+                "Kid-friendly",
+                "Takes reservations",
+                "Cocktails",
+                "Vegetarian options",
+                "Brunch"
+              ]
+            },
+            "cluster": 16,
+            "cluster_name": "Mid-range restaurants \u00b7 outdoor, reservations \u00b7 Citywide",
+            "lat": 40.6945863,
+            "lng": -73.99428019999999,
+            "maps_uri": "https://maps.google.com/?cid=15663018469034549440&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "A"
+            ]
+          },
+          {
+            "id": "ChIJkwX1AjdawokRx9reOccHFr4",
+            "name": "Brooklyn Heights Promenade",
+            "category": "Parks & Outdoors",
+            "type_group": "Parks",
+            "fields": {
+              "type": "Park",
+              "free": "Free",
+              "rating": "4.8\u2605 (7,225)",
+              "neighborhood": "Brooklyn Heights, Brooklyn",
+              "nearest_subway": "Clark St \u00b7 5 min walk"
+            },
+            "cluster": 30,
+            "cluster_name": "Free parks & outdoors \u00b7 dog-friendly, late-night \u00b7 Citywide",
+            "lat": 40.6964173,
+            "lng": -73.9977463,
+            "maps_uri": "https://maps.google.com/?cid=13697143868944734919&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "B"
+            ]
+          }
+        ],
+        "covers": [
+          "A",
+          "B"
+        ],
+        "missing": [],
+        "walk_m": 356,
+        "score": -0.8605
+      },
+      {
+        "stops": [
+          {
+            "id": "ChIJGczfSEVawokRIXQPgW-gYF4",
+            "name": "Cobble Hill Park",
+            "category": "Parks & Outdoors",
+            "type_group": "Parks",
+            "fields": {
+              "type": "Park",
+              "free": "Free",
+              "rating": "4.6\u2605 (606)",
+              "neighborhood": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook, Brooklyn",
+              "nearest_subway": "Bergen St \u00b7 6 min walk"
+            },
+            "cluster": 30,
+            "cluster_name": "Free parks & outdoors \u00b7 dog-friendly, late-night \u00b7 Citywide",
+            "lat": 40.6882744,
+            "lng": -73.99595,
+            "maps_uri": "https://maps.google.com/?cid=6800611838096536609&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "B"
+            ]
+          },
+          {
+            "id": "ChIJx6njUgBbwokRbyxy17y8XWA",
+            "name": "Zabb PuTawn Brooklyn",
+            "category": "Restaurants",
+            "type_group": "Restaurants",
+            "fields": {
+              "cuisine": "Southeast Asian",
+              "price_range": "$20\u201330 per person",
+              "rating": "4.9\u2605 (577)",
+              "neighborhood": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook, Brooklyn",
+              "open_until": "Open until 10 PM",
+              "inspection_grade": "Health grade A",
+              "summary": "Authentic Thai eatery serving flavorful northern Thai dishes and papaya salad.",
+              "tags": [
+                "Outdoor seating",
+                "Kid-friendly",
+                "Takes reservations",
+                "Cocktails",
+                "Vegetarian options"
+              ]
+            },
+            "cluster": 16,
+            "cluster_name": "Mid-range restaurants \u00b7 outdoor, reservations \u00b7 Citywide",
+            "lat": 40.6861422,
+            "lng": -73.9939318,
+            "maps_uri": "https://maps.google.com/?cid=6943913719729630319&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "A"
+            ]
+          }
+        ],
+        "covers": [
+          "A",
+          "B"
+        ],
+        "missing": [],
+        "walk_m": 291,
+        "score": -0.9123
+      },
+      {
+        "stops": [
+          {
+            "id": "ChIJ46mGJjtZwokRTn4GKcnwMTs",
+            "name": "konya NYC",
+            "category": "Restaurants",
+            "type_group": "Restaurants",
+            "fields": {
+              "cuisine": "Japanese & sushi",
+              "price_range": "$30\u201370 per person",
+              "rating": "4.8\u2605 (455)",
+              "neighborhood": "Williamsburg, Brooklyn",
+              "open_until": "Open until 10:30 PM",
+              "summary": "Vibrant Korean-Japanese izakaya serving signature katsu and creative small plates like corn ribs.",
+              "tags": [
+                "Outdoor seating",
+                "Takes reservations",
+                "Cocktails"
+              ]
+            },
+            "cluster": 16,
+            "cluster_name": "Mid-range restaurants \u00b7 outdoor, reservations \u00b7 Citywide",
+            "lat": 40.716570999999995,
+            "lng": -73.9654008,
+            "maps_uri": "https://maps.google.com/?cid=4265455068863954510&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "A"
+            ]
+          },
+          {
+            "id": "ChIJX7hLk0FZwokRFhRcjtylakg",
+            "name": "Domino Park",
+            "category": "Parks & Outdoors",
+            "type_group": "Parks",
+            "fields": {
+              "type": "Park",
+              "free": "Free",
+              "rating": "4.8\u2605 (6,760)",
+              "neighborhood": "Williamsburg, Brooklyn",
+              "nearest_subway": "Bedford Av \u00b7 12 min walk"
+            },
+            "cluster": 30,
+            "cluster_name": "Free parks & outdoors \u00b7 dog-friendly, late-night \u00b7 Citywide",
+            "lat": 40.7148803,
+            "lng": -73.967851,
+            "maps_uri": "https://maps.google.com/?cid=5218165484961928214&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "B"
+            ]
+          }
+        ],
+        "covers": [
+          "A",
+          "B"
+        ],
+        "missing": [],
+        "walk_m": 279,
+        "score": -0.9338
+      },
+      {
+        "stops": [
+          {
+            "id": "ChIJ1au58AlbwokRQqiDAOXYSEg",
+            "name": "Washington Park",
+            "category": "Parks & Outdoors",
+            "type_group": "Parks",
+            "fields": {
+              "type": "Park",
+              "free": "Free",
+              "size": "3 acres",
+              "rating": "4.6\u2605 (677)",
+              "neighborhood": "Park Slope, Brooklyn",
+              "nearest_subway": "4 Av-9 St \u00b7 5 min walk"
+            },
+            "cluster": 30,
+            "cluster_name": "Free parks & outdoors \u00b7 dog-friendly, late-night \u00b7 Citywide",
+            "lat": 40.6732383,
+            "lng": -73.9852861,
+            "maps_uri": "https://maps.google.com/?cid=5208651447121717314&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "B"
+            ]
+          },
+          {
+            "id": "ChIJd2hGCblbwokRLqSabtvsuqE",
+            "name": "One More Charm",
+            "category": "Restaurants",
+            "type_group": "Restaurants",
+            "fields": {
+              "cuisine": "Southeast Asian",
+              "price_range": "$20\u201330 per person",
+              "rating": "4.8\u2605 (1,737)",
+              "neighborhood": "Park Slope, Brooklyn",
+              "open_until": "Open until 9:45 PM",
+              "inspection_grade": "Health grade A",
+              "summary": "Upscale casual Thai restaurant serving authentic homestyle dishes including curries and noodles.",
+              "tags": [
+                "Outdoor seating",
+                "Kid-friendly",
+                "Takes reservations",
+                "Vegetarian options"
+              ]
+            },
+            "cluster": 16,
+            "cluster_name": "Mid-range restaurants \u00b7 outdoor, reservations \u00b7 Citywide",
+            "lat": 40.6698871,
+            "lng": -73.9794273,
+            "maps_uri": "https://maps.google.com/?cid=11653887412972201006&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "A"
+            ]
+          }
+        ],
+        "covers": [
+          "A",
+          "B"
+        ],
+        "missing": [],
+        "walk_m": 618,
+        "score": -0.9367
+      },
+      {
+        "stops": [
+          {
+            "id": "ChIJo8ltIwBbwokRnpjtIPOzZ2Q",
+            "name": "SUKH",
+            "category": "Restaurants",
+            "type_group": "Restaurants",
+            "fields": {
+              "cuisine": "Southeast Asian",
+              "price_range": "$20\u201360 per person",
+              "rating": "4.8\u2605 (1,333)",
+              "neighborhood": "Fort Greene, Brooklyn",
+              "open_until": "Open until 10:30 PM",
+              "inspection_grade": "Health grade B",
+              "summary": "Train-themed Thai restaurant serving authentic curries and signature hor mok.",
+              "tags": [
+                "Outdoor seating",
+                "Takes reservations",
+                "Cocktails",
+                "Vegetarian options"
+              ]
+            },
+            "cluster": 16,
+            "cluster_name": "Mid-range restaurants \u00b7 outdoor, reservations \u00b7 Citywide",
+            "lat": 40.6872542,
+            "lng": -73.9763684,
+            "maps_uri": "https://maps.google.com/?cid=7234949183204858014&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "A"
+            ]
+          },
+          {
+            "id": "ChIJvf6v7bZbwokRUO0-u24i73g",
+            "name": "Fort Greene Park",
+            "category": "Parks & Outdoors",
+            "type_group": "Parks",
+            "fields": {
+              "type": "Park",
+              "free": "Free",
+              "size": "30 acres",
+              "rating": "4.6\u2605 (7,024)",
+              "neighborhood": "Fort Greene, Brooklyn",
+              "nearest_subway": "Fulton St \u00b7 6 min walk"
+            },
+            "cluster": 30,
+            "cluster_name": "Free parks & outdoors \u00b7 dog-friendly, late-night \u00b7 Citywide",
+            "lat": 40.6914322,
+            "lng": -73.975246,
+            "maps_uri": "https://maps.google.com/?cid=8714221662968409424&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "B"
+            ]
+          }
+        ],
+        "covers": [
+          "A",
+          "B"
+        ],
+        "missing": [],
+        "walk_m": 473,
+        "score": -0.9382
+      },
+      {
+        "stops": [
+          {
+            "id": "ChIJAYbjmwlbwokReniI6h1d49E",
+            "name": "Mount Prospect Park",
+            "category": "Parks & Outdoors",
+            "type_group": "Parks",
+            "fields": {
+              "type": "Park",
+              "free": "Free",
+              "rating": "4.6\u2605 (568)",
+              "neighborhood": "Prospect Park, Brooklyn",
+              "nearest_subway": "Eastern Pkwy-Brooklyn Museum \u00b7 3 min walk"
+            },
+            "cluster": 30,
+            "cluster_name": "Free parks & outdoors \u00b7 dog-friendly, late-night \u00b7 Citywide",
+            "lat": 40.6716359,
+            "lng": -73.96671610000001,
+            "maps_uri": "https://maps.google.com/?cid=15124034356710504570&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "B"
+            ]
+          },
+          {
+            "id": "ChIJt-OWjaBbwokRBtwQBIdwpcQ",
+            "name": "Lowerline",
+            "category": "Restaurants",
+            "type_group": "Restaurants",
+            "fields": {
+              "cuisine": "American & burgers",
+              "price_range": "$20\u201360 per person",
+              "rating": "4.7\u2605 (689)",
+              "neighborhood": "Prospect Heights, Brooklyn",
+              "open_until": "Open until 10 PM",
+              "inspection_grade": "Health grade A",
+              "summary": "Cozy Creole neighborhood spot serving New Orleans-style gumbo, po' boys, and \u00e9touff\u00e9e.",
+              "tags": [
+                "Outdoor seating",
+                "Kid-friendly",
+                "Takes reservations",
+                "Cocktails"
+              ]
+            },
+            "cluster": 16,
+            "cluster_name": "Mid-range restaurants \u00b7 outdoor, reservations \u00b7 Citywide",
+            "lat": 40.6742379,
+            "lng": -73.9632395,
+            "maps_uri": "https://maps.google.com/?cid=14169855527782243334&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "A"
+            ]
+          }
+        ],
+        "covers": [
+          "A",
+          "B"
+        ],
+        "missing": [],
+        "walk_m": 411,
+        "score": -0.9654
+      },
+      {
+        "stops": [
+          {
+            "id": "ChIJQdBhEaFbwokRzO6we6nCV0E",
+            "name": "Muse Thai",
+            "category": "Restaurants",
+            "type_group": "Restaurants",
+            "fields": {
+              "cuisine": "Southeast Asian",
+              "price_range": "$20\u201330 per person",
+              "rating": "4.7\u2605 (1,678)",
+              "neighborhood": "Prospect Heights, Brooklyn",
+              "open_until": "Open until 10:30 PM",
+              "inspection_grade": "Health grade B",
+              "summary": "Cozy Thai restaurant serving authentic tapas-style dishes, cocktails, and flavorful noodle specialties.",
+              "tags": [
+                "Outdoor seating",
+                "Kid-friendly",
+                "Dog-friendly",
+                "Takes reservations",
+                "Cocktails",
+                "Vegetarian options",
+                "Brunch"
+              ]
+            },
+            "cluster": 16,
+            "cluster_name": "Mid-range restaurants \u00b7 outdoor, reservations \u00b7 Citywide",
+            "lat": 40.6766315,
+            "lng": -73.9633989,
+            "maps_uri": "https://maps.google.com/?cid=4708445968619597516&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "A"
+            ]
+          },
+          {
+            "id": "ChIJc08NAgtbwokRVuNAq_4CMwk",
+            "name": "Dr. Ronald McNair Park",
+            "category": "Parks & Outdoors",
+            "type_group": "Parks",
+            "fields": {
+              "type": "Park",
+              "free": "Free",
+              "size": "1 acres",
+              "rating": "4.6\u2605 (296)",
+              "neighborhood": "Crown Heights (South), Brooklyn",
+              "nearest_subway": "Botanic Garden \u00b7 3 min walk"
+            },
+            "cluster": 30,
+            "cluster_name": "Free parks & outdoors \u00b7 dog-friendly, late-night \u00b7 Citywide",
+            "lat": 40.6708414,
+            "lng": -73.9619666,
+            "maps_uri": "https://maps.google.com/?cid=662876862971700054&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "B"
+            ]
+          }
+        ],
+        "covers": [
+          "A",
+          "B"
+        ],
+        "missing": [],
+        "walk_m": 654,
+        "score": -0.9898
+      },
+      {
+        "stops": [
+          {
+            "id": "ChIJ7wlhUZhbwokR_nQRK8kWAnQ",
+            "name": "Entranceway to the Brooklyn Heights Promenade",
+            "category": "Parks & Outdoors",
+            "type_group": "Parks",
+            "fields": {
+              "type": "Park",
+              "free": "Free",
+              "rating": "5.0\u2605 (57)",
+              "neighborhood": "Brooklyn Heights, Brooklyn",
+              "nearest_subway": "Clark St \u00b7 6 min walk"
+            },
+            "cluster": 30,
+            "cluster_name": "Free parks & outdoors \u00b7 dog-friendly, late-night \u00b7 Citywide",
+            "lat": 40.6952281,
+            "lng": -73.9982351,
+            "maps_uri": "https://maps.google.com/?cid=8359268911619863806&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "B"
+            ]
+          },
+          {
+            "id": "ChIJSX_vN1xawokRaM1KeK7OCrY",
+            "name": "Mazzat",
+            "category": "Restaurants",
+            "type_group": "Restaurants",
+            "fields": {
+              "cuisine": "Middle Eastern & Mediterranean",
+              "price_range": "$20\u201370 per person",
+              "rating": "4.8\u2605 (793)",
+              "neighborhood": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook, Brooklyn",
+              "open_until": "Open until 10:30 PM",
+              "inspection_grade": "Health grade A",
+              "summary": "Welcoming Mediterranean eatery serving signature tapas like hummus and chicken cigars.",
+              "tags": [
+                "Outdoor seating",
+                "Kid-friendly",
+                "Takes reservations",
+                "Cocktails",
+                "Sports on TV",
+                "Vegetarian options",
+                "Brunch"
+              ]
+            },
+            "cluster": 16,
+            "cluster_name": "Mid-range restaurants \u00b7 outdoor, reservations \u00b7 Citywide",
+            "lat": 40.684973,
+            "lng": -74.00294509999999,
+            "maps_uri": "https://maps.google.com/?cid=13117524113407790440&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "A"
+            ]
+          }
+        ],
+        "covers": [
+          "A",
+          "B"
+        ],
+        "missing": [],
+        "walk_m": 1206,
+        "score": -1.0095
+      }
+    ],
+    "plans_considered": 960,
+    "candidates": 60,
+    "clusters_used": [
+      16,
+      30
+    ]
+  },
+  "Friday night in Manhattan, mixed budgets": {
+    "room": {
+      "boroughs": [
+        "Manhattan"
+      ],
+      "group_size": 5,
+      "when": "2026-12-04T20:00:00"
+    },
+    "members": [
+      {
+        "name": "Ana",
+        "max_price": 3,
+        "categories": [
+          "Bars & Nightlife"
+        ],
+        "toggles": [
+          "nightlife"
+        ],
+        "types": {},
+        "cuisines": [],
+        "needs_wheelchair": false
+      },
+      {
+        "name": "Ben",
+        "max_price": 2,
+        "categories": [
+          "Restaurants"
+        ],
+        "toggles": [],
+        "types": {},
+        "cuisines": [
+          "Southeast Asian",
+          "Japanese & sushi"
+        ],
+        "needs_wheelchair": false
+      },
+      {
+        "name": "Chi",
+        "max_price": 2,
+        "categories": [
+          "Bars & Nightlife",
+          "Restaurants"
+        ],
+        "toggles": [],
+        "types": {},
+        "cuisines": [],
+        "needs_wheelchair": false
+      },
+      {
+        "name": "Dev",
+        "max_price": 4,
+        "categories": [
+          "Shows & Live Events"
+        ],
+        "toggles": [],
+        "types": {},
+        "cuisines": [],
+        "needs_wheelchair": false
+      },
+      {
+        "name": "Eli",
+        "max_price": 2,
+        "categories": [
+          "Restaurants"
+        ],
+        "toggles": [
+          "outdoors"
+        ],
+        "types": {},
+        "cuisines": [],
+        "needs_wheelchair": false
+      }
+    ],
+    "model": "outings_v2",
+    "room_limits": {
+      "boroughs": [
+        "Manhattan"
+      ],
+      "when": "Fri Dec 4, 8:00 PM",
+      "group_budget": "$$$",
+      "open_for_at_least_minutes": 30,
+      "wheelchair_access": false
+    },
+    "members_joined": "5 of 5",
+    "deck": [
+      {
+        "stops": [
+          {
+            "id": "ChIJ20Lo8cdZwokRyW0EGwA-wwk",
+            "name": "Tara Mor | NYC",
+            "category": "Bars & Nightlife",
+            "type_group": "Bars",
+            "fields": {
+              "type": "Bar",
+              "price_range": "$20\u201360 per person",
+              "rating": "4.8\u2605 (750)",
+              "neighborhood": "Midtown South-Flatiron-Union Square, Manhattan",
+              "open_until": "Open until 2 AM",
+              "summary": "Stylish Irish bar offering elevated pub fare and creative cocktails.",
+              "tags": [
+                "Outdoor seating",
+                "Live music",
+                "Takes reservations",
+                "Cocktails",
+                "Sports on TV"
+              ]
+            },
+            "cluster": 3,
+            "cluster_name": "Mid-range bars \u00b7 late-night, outdoor (Bar) \u00b7 Citywide (3)",
+            "lat": 40.7482331,
+            "lng": -73.9921101,
+            "maps_uri": "https://maps.google.com/?cid=703474136974126537&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Ana",
+              "Chi"
+            ]
+          },
+          {
+            "id": "ChIJHcuZFgBZwokROy9L0kkvJ-g",
+            "name": "Wanglang NYC",
+            "category": "Restaurants",
+            "type_group": "Restaurants",
+            "fields": {
+              "cuisine": "Southeast Asian",
+              "price_range": "$30\u201380 per person",
+              "rating": "4.9\u2605 (644)",
+              "neighborhood": "Midtown South-Flatiron-Union Square, Manhattan",
+              "open_until": "Open until 10:30 PM",
+              "inspection_grade": "Health grade A",
+              "summary": "Modern Thai restaurant serving authentic homestyle dishes and creative cocktails.",
+              "tags": [
+                "Outdoor seating",
+                "Takes reservations",
+                "Cocktails"
+              ]
+            },
+            "cluster": 16,
+            "cluster_name": "Mid-range restaurants \u00b7 outdoor, reservations \u00b7 Citywide",
+            "lat": 40.7434704,
+            "lng": -73.9914786,
+            "maps_uri": "https://maps.google.com/?cid=16728391334998257467&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Ben",
+              "Chi",
+              "Eli"
+            ]
+          },
+          {
+            "id": "ChIJhRwB-yFawokR5Phil-QQ3zM",
+            "name": "Madison Square Garden",
+            "category": "Shows & Live Events",
+            "type_group": "Stadiums & arenas",
+            "fields": {
+              "type": "Arena",
+              "price_note": "$$$ \u00b7 price estimated",
+              "rating": "4.7\u2605 (35,168)",
+              "neighborhood": "Midtown South-Flatiron-Union Square, Manhattan",
+              "venue_note": "Venue: check what's on"
+            },
+            "cluster": 12,
+            "cluster_name": "Upscale shows & live events \u00b7 Midtown-Times Square, Manhattan",
+            "lat": 40.7505045,
+            "lng": -73.9934387,
+            "maps_uri": "https://maps.google.com/?cid=3737724789719234788&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Dev"
+            ]
+          }
+        ],
+        "covers": [
+          "Ana",
+          "Ben",
+          "Chi",
+          "Dev",
+          "Eli"
+        ],
+        "missing": [],
+        "walk_m": 807,
+        "score": -1.2216
+      },
+      {
+        "stops": [
+          {
+            "id": "ChIJJ4oaEpBZwokRzGB9iYakJ4k",
+            "name": "ThongLor New York",
+            "category": "Restaurants",
+            "type_group": "Restaurants",
+            "fields": {
+              "cuisine": "Southeast Asian",
+              "price_range": "$20\u201330 per person",
+              "rating": "4.8\u2605 (1,047)",
+              "neighborhood": "Hell's Kitchen, Manhattan",
+              "open_until": "Open until 10:30 PM",
+              "inspection_grade": "Health grade C",
+              "summary": "Cozy Thai restaurant serving traditional curries and noodle dishes.",
+              "tags": [
+                "Outdoor seating",
+                "Kid-friendly",
+                "Vegetarian options"
+              ]
+            },
+            "cluster": 16,
+            "cluster_name": "Mid-range restaurants \u00b7 outdoor, reservations \u00b7 Citywide",
+            "lat": 40.765194699999995,
+            "lng": -73.98803010000002,
+            "maps_uri": "https://maps.google.com/?cid=9883048805027111116&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Ben",
+              "Chi",
+              "Eli"
+            ]
+          },
+          {
+            "id": "ChIJibh9zXdZwokRNGJvzsYhsYA",
+            "name": "Jazzcultural",
+            "category": "Bars & Nightlife",
+            "type_group": "Bars",
+            "fields": {
+              "type": "Bar",
+              "price_range": "$10\u201350 per person",
+              "rating": "4.9\u2605 (146)",
+              "neighborhood": "Hell's Kitchen, Manhattan",
+              "open_until": "Open until 1 AM",
+              "summary": "Intimate Midtown jazz club featuring live performances and daytime caf\u00e9 service.",
+              "tags": [
+                "Live music",
+                "Cocktails"
+              ]
+            },
+            "cluster": 3,
+            "cluster_name": "Mid-range bars \u00b7 late-night, outdoor (Bar) \u00b7 Citywide (3)",
+            "lat": 40.7607084,
+            "lng": -73.9896569,
+            "maps_uri": "https://maps.google.com/?cid=9273230245483209268&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Ana",
+              "Chi"
+            ]
+          },
+          {
+            "id": "tm:rZ7HnEZ1AfCvP7",
+            "name": "Eric Wyatt Quartet",
+            "category": "Shows & Live Events",
+            "type_group": "Live music & concerts",
+            "is_event": true,
+            "fields": {
+              "type": "Live music & concerts",
+              "starts": "Fri Dec 4, 10:30 PM",
+              "venue": "Jazzcultural",
+              "event_price": "From $43",
+              "neighborhood": "Hell's Kitchen, Manhattan"
+            },
+            "cluster": 12,
+            "cluster_name": "Upscale shows & live events \u00b7 Midtown-Times Square, Manhattan",
+            "lat": 40.760847,
+            "lng": -73.989657,
+            "maps_uri": null,
+            "url": "https://www.ticketweb.com/event/eric-wyatt-quartet-jazzcultural-tickets/14381944",
+            "image_url": "https://s1.ticketm.net/dam/c/bea/03d47f66-d37b-4aca-aa17-0135be64dbea_105801_TABLET_LANDSCAPE_16_9.jpg",
+            "for": [
+              "Dev"
+            ]
+          }
+        ],
+        "covers": [
+          "Ana",
+          "Ben",
+          "Chi",
+          "Dev",
+          "Eli"
+        ],
+        "missing": [],
+        "walk_m": 517,
+        "score": -1.2534
+      },
+      {
+        "stops": [
+          {
+            "id": "ChIJ5ZMjm71ZwokRom4HYfRu3Qk",
+            "name": "DB Coopers",
+            "category": "Bars & Nightlife",
+            "type_group": "Sports bars",
+            "fields": {
+              "type": "Sports Bar",
+              "price_range": "$10\u201340 per person",
+              "rating": "4.9\u2605 (225)",
+              "neighborhood": "Hell's Kitchen, Manhattan",
+              "open_until": "Open until 3 AM",
+              "summary": "Modern Irish-American sports bar serving signature spice bags and perfectly poured Guinness.",
+              "tags": [
+                "Kid-friendly",
+                "Dog-friendly",
+                "Takes reservations",
+                "Cocktails",
+                "Sports on TV"
+              ]
+            },
+            "cluster": 34,
+            "cluster_name": "Upscale bars \u00b7 late-night, reservations \u00b7 Midtown-Times Square, Manhattan",
+            "lat": 40.7560139,
+            "lng": -73.99416959999999,
+            "maps_uri": "https://maps.google.com/?cid=710846312073359010&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Ana",
+              "Chi"
+            ]
+          },
+          {
+            "id": "ChIJOS5qiVJYwokRyUvi53NWuTc",
+            "name": "Stage 42",
+            "category": "Shows & Live Events",
+            "type_group": "Theater",
+            "fields": {
+              "type": "Performing Arts Theater",
+              "price_note": "$$$ \u00b7 price estimated",
+              "rating": "4.8\u2605 (687)",
+              "neighborhood": "Hell's Kitchen, Manhattan",
+              "venue_note": "Venue: check what's on",
+              "summary": "Intimate performing arts theater hosting diverse productions and interactive shows."
+            },
+            "cluster": 12,
+            "cluster_name": "Upscale shows & live events \u00b7 Midtown-Times Square, Manhattan",
+            "lat": 40.75870460000001,
+            "lng": -73.9938446,
+            "maps_uri": "https://maps.google.com/?cid=4015335598589103049&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Dev"
+            ]
+          },
+          {
+            "id": "ChIJew9qh7JZwokRdL2Sign-bL0",
+            "name": "Sushi Star",
+            "category": "Restaurants",
+            "type_group": "Restaurants",
+            "fields": {
+              "cuisine": "Japanese & sushi",
+              "price_range": "$20\u201330 per person",
+              "rating": "4.7\u2605 (818)",
+              "neighborhood": "Chelsea-Hudson Yards, Manhattan",
+              "open_until": "Open until 9 PM",
+              "inspection_grade": "Health grade A",
+              "summary": "Cozy sushi and ramen eatery serving fresh rolls and bento boxes.",
+              "tags": [
+                "Outdoor seating",
+                "Kid-friendly",
+                "Vegetarian options",
+                "Brunch"
+              ]
+            },
+            "cluster": 16,
+            "cluster_name": "Mid-range restaurants \u00b7 outdoor, reservations \u00b7 Citywide",
+            "lat": 40.754465499999995,
+            "lng": -73.995325,
+            "maps_uri": "https://maps.google.com/?cid=13649563887586164084&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Ben",
+              "Chi",
+              "Eli"
+            ]
+          }
+        ],
+        "covers": [
+          "Ana",
+          "Ben",
+          "Chi",
+          "Dev",
+          "Eli"
+        ],
+        "missing": [],
+        "walk_m": 497,
+        "score": -1.3056
+      },
+      {
+        "stops": [
+          {
+            "id": "ChIJX6wpqwdZwokRa3aTRWulWkA",
+            "name": "KRAAM Thai",
+            "category": "Restaurants",
+            "type_group": "Restaurants",
+            "fields": {
+              "cuisine": "Southeast Asian",
+              "price_range": "$30\u201390 per person",
+              "rating": "4.7\u2605 (716)",
+              "neighborhood": "Midtown South-Flatiron-Union Square, Manhattan",
+              "open_until": "Open until 10 PM",
+              "inspection_grade": "Health grade A",
+              "summary": "Elegant Thai eatery serving creative regional specialties like braised beef cheek Massaman curry and soft shell crab.",
+              "tags": [
+                "Outdoor seating",
+                "Takes reservations",
+                "Cocktails",
+                "Vegetarian options",
+                "Brunch"
+              ]
+            },
+            "cluster": 16,
+            "cluster_name": "Mid-range restaurants \u00b7 outdoor, reservations \u00b7 Citywide",
+            "lat": 40.744973400000006,
+            "lng": -73.98743449999999,
+            "maps_uri": "https://maps.google.com/?cid=4637200646478722667&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Ben",
+              "Chi",
+              "Eli"
+            ]
+          },
+          {
+            "id": "ChIJuSs_H6lZwokRyyL7pldfp1M",
+            "name": "Hoops Cabaret",
+            "category": "Bars & Nightlife",
+            "type_group": "Other",
+            "fields": {
+              "type": "Bars & Nightlife",
+              "price_range": "$$ (estimated)",
+              "rating": "4.9\u2605 (1,463)",
+              "neighborhood": "Midtown South-Flatiron-Union Square, Manhattan",
+              "open_until": "Open until 4 AM"
+            },
+            "cluster": 34,
+            "cluster_name": "Upscale bars \u00b7 late-night, reservations \u00b7 Midtown-Times Square, Manhattan",
+            "lat": 40.748548199999995,
+            "lng": -73.9873082,
+            "maps_uri": "https://maps.google.com/?cid=6027891456326968011&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Ana",
+              "Chi"
+            ]
+          },
+          {
+            "id": "tm:vvG1GZ_1DiW0ql",
+            "name": "Aladdin",
+            "category": "Shows & Live Events",
+            "type_group": "Theater",
+            "is_event": true,
+            "fields": {
+              "type": "Theater",
+              "starts": "Fri Dec 4, 7:00 PM",
+              "venue": "New Amsterdam Theatre",
+              "event_price": "Price not listed: check tickets",
+              "neighborhood": "Midtown-Times Square, Manhattan"
+            },
+            "cluster": 12,
+            "cluster_name": "Upscale shows & live events \u00b7 Midtown-Times Square, Manhattan",
+            "lat": 40.75605705,
+            "lng": -73.98792867,
+            "maps_uri": null,
+            "url": "https://www.ticketmaster.com/aladdin-new-york-new-york-12-04-2026/event/030064AEECF6476B",
+            "image_url": "https://s1.ticketm.net/dam/a/819/0aecd0b6-4be2-40bf-af61-4ff07c110819_TABLET_LANDSCAPE_16_9.jpg",
+            "for": [
+              "Dev"
+            ]
+          }
+        ],
+        "covers": [
+          "Ana",
+          "Ben",
+          "Chi",
+          "Dev",
+          "Eli"
+        ],
+        "missing": [],
+        "walk_m": 1232,
+        "score": -1.3607
+      },
+      {
+        "stops": [
+          {
+            "id": "ChIJZZGTpsRZwokR_Y_DVDs_wNM",
+            "name": "Kuu",
+            "category": "Restaurants",
+            "type_group": "Restaurants",
+            "fields": {
+              "cuisine": "Japanese & sushi",
+              "price_range": "$20\u201330 per person",
+              "rating": "4.8\u2605 (3,287)",
+              "neighborhood": "Upper East Side-Lenox Hill-Roosevelt Island, Manhattan",
+              "open_until": "Open until 9:30 PM",
+              "inspection_grade": "Health grade A",
+              "summary": "Casual Japanese ramen restaurant serving a variety of ramen and Japanese appetizers.",
+              "tags": [
+                "Outdoor seating",
+                "Takes reservations",
+                "Vegetarian options",
+                "Brunch"
+              ]
+            },
+            "cluster": 16,
+            "cluster_name": "Mid-range restaurants \u00b7 outdoor, reservations \u00b7 Citywide",
+            "lat": 40.7657667,
+            "lng": -73.95775979999999,
+            "maps_uri": "https://maps.google.com/?cid=15258265061588963325&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Ben",
+              "Chi",
+              "Eli"
+            ]
+          },
+          {
+            "id": "ChIJkaIm1slZwokRBXefA_48C1s",
+            "name": "Shaken Not Stirred",
+            "category": "Bars & Nightlife",
+            "type_group": "Cocktail & wine bars",
+            "fields": {
+              "type": "Cocktail Bar",
+              "price_range": "$20\u201360 per person",
+              "rating": "4.9\u2605 (796)",
+              "neighborhood": "Upper East Side-Lenox Hill-Roosevelt Island, Manhattan",
+              "open_until": "Open until 2 AM",
+              "summary": "Stylish New York cocktail bar serving creative drinks and small plates.",
+              "tags": [
+                "Takes reservations",
+                "Cocktails"
+              ]
+            },
+            "cluster": 34,
+            "cluster_name": "Upscale bars \u00b7 late-night, reservations \u00b7 Midtown-Times Square, Manhattan",
+            "lat": 40.761059499999995,
+            "lng": -73.96122199999999,
+            "maps_uri": "https://maps.google.com/?cid=6560404343875401477&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Ana",
+              "Chi"
+            ]
+          },
+          {
+            "id": "tm:G5dYZ_AL2UoTa",
+            "name": "Christmas Spectacular Starring The Radio City Rockettes",
+            "category": "Shows & Live Events",
+            "type_group": "Theater",
+            "is_event": true,
+            "fields": {
+              "type": "Theater",
+              "starts": "Fri Dec 4, 10:00 PM",
+              "venue": "Radio City Music Hall",
+              "event_price": "Price not listed: check tickets",
+              "neighborhood": "Midtown-Times Square, Manhattan"
+            },
+            "cluster": 12,
+            "cluster_name": "Upscale shows & live events \u00b7 Midtown-Times Square, Manhattan",
+            "lat": 40.7599136,
+            "lng": -73.9803981,
+            "maps_uri": null,
+            "url": "https://www.ticketmaster.com/christmas-spectacular-starring-the-radio-city-new-york-new-york-12-04-2026/event/3C006457CFD91FC9",
+            "image_url": "https://s1.ticketm.net/dam/a/4d2/56055de8-540c-4903-8c19-bbc1241984d2_TABLET_LANDSCAPE_16_9.jpg",
+            "for": [
+              "Dev"
+            ]
+          }
+        ],
+        "covers": [
+          "Ana",
+          "Ben",
+          "Chi",
+          "Dev",
+          "Eli"
+        ],
+        "missing": [],
+        "walk_m": 2220,
+        "score": -1.3829
+      },
+      {
+        "stops": [
+          {
+            "id": "ChIJXz1QXE5ZwokRLwJIVmQhyEc",
+            "name": "The Dickens",
+            "category": "Bars & Nightlife",
+            "type_group": "Cocktail & wine bars",
+            "fields": {
+              "type": "Cocktail Bar",
+              "price_range": "$20\u201360 per person",
+              "rating": "4.8\u2605 (2,269)",
+              "neighborhood": "Hell's Kitchen, Manhattan",
+              "open_until": "Open until 3 AM",
+              "summary": "Multi-level cocktail bar and restaurant featuring themed spaces and a rooftop, offering diverse entertainment and casual dining.",
+              "tags": [
+                "Outdoor seating",
+                "Live music",
+                "Takes reservations",
+                "Cocktails"
+              ]
+            },
+            "cluster": 3,
+            "cluster_name": "Mid-range bars \u00b7 late-night, outdoor (Bar) \u00b7 Citywide (3)",
+            "lat": 40.760937,
+            "lng": -73.9875069,
+            "maps_uri": "https://maps.google.com/?cid=5172420886863020591&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Ana",
+              "Chi"
+            ]
+          },
+          {
+            "id": "ChIJpxPZh7JZwokR5c6ormUQ7kE",
+            "name": "Zoob Zib Thai Authentic Noodle Bar",
+            "category": "Restaurants",
+            "type_group": "Restaurants",
+            "fields": {
+              "cuisine": "Southeast Asian",
+              "price_range": "$20\u201330 per person",
+              "rating": "4.6\u2605 (2,415)",
+              "neighborhood": "Chelsea-Hudson Yards, Manhattan",
+              "open_until": "Open until 9:30 PM",
+              "inspection_grade": "Health grade A",
+              "summary": "Authentic Thai eatery serving handcrafted noodle dishes and signature soups.",
+              "tags": [
+                "Outdoor seating",
+                "Kid-friendly",
+                "Takes reservations",
+                "Cocktails",
+                "Vegetarian options"
+              ]
+            },
+            "cluster": 16,
+            "cluster_name": "Mid-range restaurants \u00b7 outdoor, reservations \u00b7 Citywide",
+            "lat": 40.754356,
+            "lng": -73.9952854,
+            "maps_uri": "https://maps.google.com/?cid=4750752685830491877&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Ben",
+              "Chi",
+              "Eli"
+            ]
+          },
+          {
+            "id": "ChIJz0V3b1RYwokRB0ugvJ-VuOI",
+            "name": "Winter Garden Theatre",
+            "category": "Shows & Live Events",
+            "type_group": "Theater",
+            "fields": {
+              "type": "Performing Arts Theater",
+              "price_note": "$$$ \u00b7 price estimated",
+              "rating": "4.8\u2605 (5,881)",
+              "neighborhood": "Midtown-Times Square, Manhattan",
+              "venue_note": "Venue: check what's on",
+              "summary": "Beautiful performing arts theater hosting popular Broadway musicals."
+            },
+            "cluster": 12,
+            "cluster_name": "Upscale shows & live events \u00b7 Midtown-Times Square, Manhattan",
+            "lat": 40.7617111,
+            "lng": -73.983725,
+            "maps_uri": "https://maps.google.com/?cid=16336972161583434503&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Dev"
+            ]
+          }
+        ],
+        "covers": [
+          "Ana",
+          "Ben",
+          "Chi",
+          "Dev",
+          "Eli"
+        ],
+        "missing": [],
+        "walk_m": 1312,
+        "score": -1.4481
+      },
+      {
+        "stops": [
+          {
+            "id": "ChIJkdJZKBRZwokRwhNrDEm_t8c",
+            "name": "Crave Sushi Bar",
+            "category": "Restaurants",
+            "type_group": "Restaurants",
+            "fields": {
+              "cuisine": "Japanese & sushi",
+              "price_range": "$$ (estimated)",
+              "rating": "4.7\u2605 (170)",
+              "neighborhood": "East Midtown-Turtle Bay, Manhattan",
+              "open_until": "Open until 10 PM",
+              "summary": "Stylish Midtown sushi restaurant featuring sustainable seafood and creative dressed nigiri.",
+              "tags": [
+                "Outdoor seating",
+                "Kid-friendly",
+                "Dog-friendly",
+                "Takes reservations",
+                "Cocktails",
+                "Vegetarian options"
+              ]
+            },
+            "cluster": 16,
+            "cluster_name": "Mid-range restaurants \u00b7 outdoor, reservations \u00b7 Citywide",
+            "lat": 40.7551565,
+            "lng": -73.9686086,
+            "maps_uri": "https://maps.google.com/?cid=14391181454747571138&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Ben",
+              "Chi",
+              "Eli"
+            ]
+          },
+          {
+            "id": "ChIJs7CgPRRZwokR2MBFCSRuk2g",
+            "name": "Turtle Bay Tavern",
+            "category": "Bars & Nightlife",
+            "type_group": "Bars",
+            "fields": {
+              "type": "Bar",
+              "price_range": "$20\u201350 per person",
+              "rating": "4.8\u2605 (357)",
+              "neighborhood": "East Midtown-Turtle Bay, Manhattan",
+              "open_until": "Open until 4 AM",
+              "summary": "Cozy tavern serving burgers and a variety of drinks.",
+              "tags": [
+                "Outdoor seating",
+                "Takes reservations",
+                "Cocktails",
+                "Sports on TV"
+              ]
+            },
+            "cluster": 3,
+            "cluster_name": "Mid-range bars \u00b7 late-night, outdoor (Bar) \u00b7 Citywide (3)",
+            "lat": 40.756012999999996,
+            "lng": -73.9680596,
+            "maps_uri": "https://maps.google.com/?cid=7535487702574416088&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Ana",
+              "Chi"
+            ]
+          },
+          {
+            "id": "tm:G5dYZ_AL2S-Td",
+            "name": "Christmas Spectacular Starring The Radio City Rockettes",
+            "category": "Shows & Live Events",
+            "type_group": "Theater",
+            "is_event": true,
+            "fields": {
+              "type": "Theater",
+              "starts": "Fri Dec 4, 7:00 PM",
+              "venue": "Radio City Music Hall",
+              "event_price": "Price not listed: check tickets",
+              "neighborhood": "Midtown-Times Square, Manhattan"
+            },
+            "cluster": 12,
+            "cluster_name": "Upscale shows & live events \u00b7 Midtown-Times Square, Manhattan",
+            "lat": 40.7599136,
+            "lng": -73.9803981,
+            "maps_uri": null,
+            "url": "https://www.ticketmaster.com/christmas-spectacular-starring-the-radio-city-new-york-new-york-12-04-2026/event/3C006457CFCE1FC3",
+            "image_url": "https://s1.ticketm.net/dam/a/4d2/56055de8-540c-4903-8c19-bbc1241984d2_TABLET_LANDSCAPE_16_9.jpg",
+            "for": [
+              "Dev"
+            ]
+          }
+        ],
+        "covers": [
+          "Ana",
+          "Ben",
+          "Chi",
+          "Dev",
+          "Eli"
+        ],
+        "missing": [],
+        "walk_m": 1231,
+        "score": -1.4497
+      },
+      {
+        "stops": [
+          {
+            "id": "ChIJfd-PtKNZwokR-m-0kzVTgBs",
+            "name": "Thai Villa",
+            "category": "Restaurants",
+            "type_group": "Restaurants",
+            "fields": {
+              "cuisine": "Southeast Asian",
+              "price_range": "$20\u201380 per person",
+              "rating": "4.7\u2605 (7,950)",
+              "neighborhood": "Midtown South-Flatiron-Union Square, Manhattan",
+              "open_until": "Open until 10:40 PM",
+              "summary": "Sophisticated Thai restaurant serving royal-inspired cuisine alongside signature short ribs and Pad Thai.",
+              "tags": [
+                "Outdoor seating",
+                "Kid-friendly",
+                "Takes reservations",
+                "Cocktails",
+                "Vegetarian options"
+              ]
+            },
+            "cluster": 16,
+            "cluster_name": "Mid-range restaurants \u00b7 outdoor, reservations \u00b7 Citywide",
+            "lat": 40.7390045,
+            "lng": -73.9906704,
+            "maps_uri": "https://maps.google.com/?cid=1981675325619466234&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Ben",
+              "Chi",
+              "Eli"
+            ]
+          },
+          {
+            "id": "ChIJvU79yOFZwokR9Sw0HTmu-zo",
+            "name": "POP Karaoke | Koreatown NYC",
+            "category": "Bars & Nightlife",
+            "type_group": "Bars",
+            "fields": {
+              "type": "Bar",
+              "price_range": "$20\u201380 per person",
+              "rating": "4.9\u2605 (775)",
+              "neighborhood": "Midtown South-Flatiron-Union Square, Manhattan",
+              "open_until": "Open until 4:30 AM",
+              "summary": "Vibrant karaoke bar featuring themed private rooms and high-quality sound systems.",
+              "tags": [
+                "Kid-friendly",
+                "Takes reservations",
+                "Cocktails"
+              ]
+            },
+            "cluster": 3,
+            "cluster_name": "Mid-range bars \u00b7 late-night, outdoor (Bar) \u00b7 Citywide (3)",
+            "lat": 40.7478021,
+            "lng": -73.9872523,
+            "maps_uri": "https://maps.google.com/?cid=4250182233680522485&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Ana",
+              "Chi"
+            ]
+          },
+          {
+            "id": "tm:rZ7HnEZ1AfCv-V",
+            "name": "Buster Williams Quartet",
+            "category": "Shows & Live Events",
+            "type_group": "Live music & concerts",
+            "is_event": true,
+            "fields": {
+              "type": "Live music & concerts",
+              "starts": "Fri Dec 4, 7:00 PM",
+              "venue": "Jazzcultural",
+              "event_price": "From $43",
+              "neighborhood": "Hell's Kitchen, Manhattan"
+            },
+            "cluster": 12,
+            "cluster_name": "Upscale shows & live events \u00b7 Midtown-Times Square, Manhattan",
+            "lat": 40.760847,
+            "lng": -73.989657,
+            "maps_uri": null,
+            "url": "https://www.ticketweb.com/event/buster-williams-quartet-jazzcultural-tickets/14381874",
+            "image_url": "https://s1.ticketm.net/dam/c/bea/03d47f66-d37b-4aca-aa17-0135be64dbea_105801_TABLET_LANDSCAPE_16_9.jpg",
+            "for": [
+              "Dev"
+            ]
+          }
+        ],
+        "covers": [
+          "Ana",
+          "Ben",
+          "Chi",
+          "Dev",
+          "Eli"
+        ],
+        "missing": [],
+        "walk_m": 2480,
+        "score": -1.4659
+      }
+    ],
+    "plans_considered": 18337,
+    "candidates": 141,
+    "clusters_used": [
+      3,
+      12,
+      16,
+      34
+    ]
+  },
+  "Sunday morning with kids in Queens/Brooklyn": {
+    "room": {
+      "boroughs": [
+        "Queens",
+        "Brooklyn"
+      ],
+      "group_size": 4,
+      "when": "2026-12-06T10:30:00"
+    },
+    "members": [
+      {
+        "name": "Fay",
+        "max_price": 1,
+        "categories": [
+          "Parks & Outdoors"
+        ],
+        "toggles": [
+          "kids"
+        ],
+        "types": {},
+        "cuisines": [],
+        "needs_wheelchair": false
+      },
+      {
+        "name": "Gus",
+        "max_price": 2,
+        "categories": [
+          "Museums & Galleries",
+          "Parks & Outdoors"
+        ],
+        "toggles": [],
+        "types": {},
+        "cuisines": [],
+        "needs_wheelchair": false
+      },
+      {
+        "name": "Hal",
+        "max_price": 1,
+        "categories": [
+          "Cafes & Desserts"
+        ],
+        "toggles": [
+          "kids"
+        ],
+        "types": {},
+        "cuisines": [],
+        "needs_wheelchair": false
+      },
+      {
+        "name": "Ivy",
+        "max_price": 1,
+        "categories": [
+          "Parks & Outdoors",
+          "Games & Indoor Fun"
+        ],
+        "toggles": [],
+        "types": {},
+        "cuisines": [],
+        "needs_wheelchair": true
+      }
+    ],
+    "model": "outings_v2",
+    "room_limits": {
+      "boroughs": [
+        "Queens",
+        "Brooklyn"
+      ],
+      "when": "Sun Dec 6, 10:30 AM",
+      "group_budget": "$",
+      "open_for_at_least_minutes": 30,
+      "wheelchair_access": true
+    },
+    "members_joined": "4 of 4",
+    "deck": [
+      {
+        "stops": [
+          {
+            "id": "ChIJZ_46jThZwokRUnLCe58xZ-8",
+            "name": "Domino Park",
+            "category": "Parks & Outdoors",
+            "type_group": "Parks",
+            "fields": {
+              "type": "Park",
+              "free": "Free",
+              "rating": "4.8\u2605 (222)",
+              "neighborhood": "Williamsburg, Brooklyn",
+              "nearest_subway": "Bedford Av \u00b7 11 min walk"
+            },
+            "cluster": 4,
+            "cluster_name": "Free parks & outdoors \u00b7 outdoor, family-friendly \u00b7 Citywide",
+            "lat": 40.715706,
+            "lng": -73.9675687,
+            "maps_uri": "https://maps.google.com/?cid=17250811458711876178&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Fay",
+              "Gus",
+              "Ivy"
+            ]
+          },
+          {
+            "id": "ChIJufWEEnFZwokRjva9csn-KCM",
+            "name": "Bertoni Gelato",
+            "category": "Cafes & Desserts",
+            "type_group": "Ice cream & desserts",
+            "fields": {
+              "type": "Dessert Shop",
+              "price_range": "$ (estimated)",
+              "rating": "4.8\u2605 (185)",
+              "neighborhood": "Williamsburg, Brooklyn",
+              "open_until": "Open until 11 PM",
+              "summary": "Artisanal gelato shop featuring creamy, traditional flavors like dulce de leche and biscoff."
+            },
+            "cluster": 26,
+            "cluster_name": "Budget cafes & desserts \u00b7 late-night \u00b7 Citywide",
+            "lat": 40.714413,
+            "lng": -73.964805,
+            "maps_uri": "https://maps.google.com/?cid=2533554931562837646&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Hal"
+            ]
+          }
+        ],
+        "covers": [
+          "Fay",
+          "Gus",
+          "Hal",
+          "Ivy"
+        ],
+        "missing": [],
+        "walk_m": 274,
+        "score": -1.5476
+      },
+      {
+        "stops": [
+          {
+            "id": "ChIJ8-OUBQBZwokRBLqC1ZOYOPc",
+            "name": "Moka Mo - Williamsburg",
+            "category": "Cafes & Desserts",
+            "type_group": "Coffee & tea",
+            "fields": {
+              "type": "Coffee Shop",
+              "price_range": "$1\u201310 per person",
+              "rating": "4.9\u2605 (346)",
+              "neighborhood": "Williamsburg, Brooklyn",
+              "open_until": "Open until 10 PM",
+              "summary": "Welcoming coffee shop serving traditional Yemeni coffee and artisanal matcha.",
+              "tags": [
+                "Kid-friendly",
+                "Takes reservations",
+                "Cocktails",
+                "Sports on TV"
+              ]
+            },
+            "cluster": 26,
+            "cluster_name": "Budget cafes & desserts \u00b7 late-night \u00b7 Citywide",
+            "lat": 40.7110669,
+            "lng": -73.9512901,
+            "maps_uri": "https://maps.google.com/?cid=17814156086773725700&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Hal"
+            ]
+          },
+          {
+            "id": "ChIJpzctgjRfwokR-qYG7FDy7aA",
+            "name": "Substance Skatepark Brooklyn",
+            "category": "Parks & Outdoors",
+            "type_group": "Skateparks",
+            "fields": {
+              "type": "Skatepark",
+              "free": "Free",
+              "rating": "4.7\u2605 (104)",
+              "neighborhood": "East Williamsburg, Brooklyn",
+              "nearest_subway": "Morgan Av \u00b7 5 min walk"
+            },
+            "cluster": 4,
+            "cluster_name": "Free parks & outdoors \u00b7 outdoor, family-friendly \u00b7 Citywide",
+            "lat": 40.7093152,
+            "lng": -73.9354615,
+            "maps_uri": "https://maps.google.com/?cid=11596191044920059642&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Fay",
+              "Gus",
+              "Ivy"
+            ]
+          }
+        ],
+        "covers": [
+          "Fay",
+          "Gus",
+          "Hal",
+          "Ivy"
+        ],
+        "missing": [],
+        "walk_m": 1348,
+        "score": -1.6093
+      },
+      {
+        "stops": [
+          {
+            "id": "ChIJ6y3t_uhbwokR92jH_tFPwRY",
+            "name": "Gshmak Bakery & Cafe",
+            "category": "Cafes & Desserts",
+            "type_group": "Bakeries & pastries",
+            "fields": {
+              "type": "Bakery",
+              "price_range": "$10\u201320 per person",
+              "rating": "4.7\u2605 (401)",
+              "neighborhood": "South Williamsburg, Brooklyn",
+              "open_until": "Open until 11 PM",
+              "summary": "Bustling Williamsburg bakery serving Hungarian-inspired pastries, rugelach, and fresh challah."
+            },
+            "cluster": 26,
+            "cluster_name": "Budget cafes & desserts \u00b7 late-night \u00b7 Citywide",
+            "lat": 40.699720899999996,
+            "lng": -73.95631879999999,
+            "maps_uri": "https://maps.google.com/?cid=1639679502680811767&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Hal"
+            ]
+          },
+          {
+            "id": "ChIJY2xqscNbwokR-aF4p2PHhVQ",
+            "name": "Greenway Botanical Garden at the Naval Cemetery",
+            "category": "Parks & Outdoors",
+            "type_group": "Parks",
+            "fields": {
+              "type": "Park",
+              "free": "Free",
+              "rating": "4.7\u2605 (116)",
+              "neighborhood": "Brooklyn Navy Yard, Brooklyn",
+              "nearest_subway": "Flushing Av \u00b7 14 min walk"
+            },
+            "cluster": 4,
+            "cluster_name": "Free parks & outdoors \u00b7 outdoor, family-friendly \u00b7 Citywide",
+            "lat": 40.6992282,
+            "lng": -73.96312069999999,
+            "maps_uri": "https://maps.google.com/?cid=6090493301913854457&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Fay",
+              "Gus",
+              "Ivy"
+            ]
+          }
+        ],
+        "covers": [
+          "Fay",
+          "Gus",
+          "Hal",
+          "Ivy"
+        ],
+        "missing": [],
+        "walk_m": 576,
+        "score": -1.6325
+      },
+      {
+        "stops": [
+          {
+            "id": "ChIJ3RhiyQNZwokRZEca6eHrEAM",
+            "name": "Here Bk",
+            "category": "Cafes & Desserts",
+            "type_group": "Coffee & tea",
+            "fields": {
+              "type": "Coffee Shop",
+              "price_range": "$1\u201310 per person",
+              "rating": "4.7\u2605 (184)",
+              "neighborhood": "East Williamsburg, Brooklyn",
+              "open_until": "Open until 8 PM",
+              "summary": "Relaxed neighborhood cafe and bar serving specialty coffee and cocktails.",
+              "tags": [
+                "Outdoor seating",
+                "Kid-friendly",
+                "Cocktails",
+                "Vegetarian options",
+                "Brunch"
+              ]
+            },
+            "cluster": 26,
+            "cluster_name": "Budget cafes & desserts \u00b7 late-night \u00b7 Citywide",
+            "lat": 40.7139054,
+            "lng": -73.94200219999999,
+            "maps_uri": "https://maps.google.com/?cid=220935737252136804&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Hal"
+            ]
+          },
+          {
+            "id": "ChIJqez4yU5ZwokRnkUzp7dhLFA",
+            "name": "Msgr. McGolrick Park",
+            "category": "Parks & Outdoors",
+            "type_group": "Parks",
+            "fields": {
+              "type": "Park",
+              "free": "Free",
+              "size": "9 acres",
+              "rating": "4.6\u2605 (1,333)",
+              "neighborhood": "Greenpoint, Brooklyn",
+              "nearest_subway": "Nassau Av \u00b7 8 min walk"
+            },
+            "cluster": 4,
+            "cluster_name": "Free parks & outdoors \u00b7 outdoor, family-friendly \u00b7 Citywide",
+            "lat": 40.7244763,
+            "lng": -73.9433497,
+            "maps_uri": "https://maps.google.com/?cid=5777099863421568414&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Fay",
+              "Gus",
+              "Ivy"
+            ]
+          }
+        ],
+        "covers": [
+          "Fay",
+          "Gus",
+          "Hal",
+          "Ivy"
+        ],
+        "missing": [],
+        "walk_m": 1179,
+        "score": -1.6924
+      },
+      {
+        "stops": [
+          {
+            "id": "ChIJ_-XirgtcwokRcn75EiyhOlg",
+            "name": "Jesse Owens Playground",
+            "category": "Parks & Outdoors",
+            "type_group": "Playgrounds",
+            "fields": {
+              "type": "Playground",
+              "free": "Free",
+              "rating": "4.6\u2605 (313)",
+              "neighborhood": "Bedford-Stuyvesant (East), Brooklyn",
+              "nearest_subway": "Kosciuszko St \u00b7 5 min walk"
+            },
+            "cluster": 4,
+            "cluster_name": "Free parks & outdoors \u00b7 outdoor, family-friendly \u00b7 Citywide",
+            "lat": 40.691381400000004,
+            "lng": -73.9323957,
+            "maps_uri": "https://maps.google.com/?cid=6357571034655850098&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Fay",
+              "Gus",
+              "Ivy"
+            ]
+          },
+          {
+            "id": "ChIJa0oNjUpbwokRwe2NzfpNYHg",
+            "name": "Bora Bora Smoothie Cafe - Flushing Ave",
+            "category": "Cafes & Desserts",
+            "type_group": "Coffee & tea",
+            "fields": {
+              "type": "Juice Shop",
+              "price_range": "$10\u201320 per person",
+              "rating": "4.7\u2605 (47)",
+              "neighborhood": "East Williamsburg, Brooklyn",
+              "open_until": "Open until 12 AM",
+              "tags": [
+                "Kid-friendly"
+              ]
+            },
+            "cluster": 26,
+            "cluster_name": "Budget cafes & desserts \u00b7 late-night \u00b7 Citywide",
+            "lat": 40.700975799999995,
+            "lng": -73.9416459,
+            "maps_uri": "https://maps.google.com/?cid=8674018621901368769&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Hal"
+            ]
+          }
+        ],
+        "covers": [
+          "Fay",
+          "Gus",
+          "Hal",
+          "Ivy"
+        ],
+        "missing": [],
+        "walk_m": 1320,
+        "score": -1.7357
+      },
+      {
+        "stops": [
+          {
+            "id": "ChIJAYJ_iAtbwokRIxIZptdIXZQ",
+            "name": "Japanese Hill-and-Pond Garden",
+            "category": "Parks & Outdoors",
+            "type_group": "Gardens",
+            "fields": {
+              "type": "Botanical Garden",
+              "free": "Free",
+              "rating": "4.8\u2605 (292)",
+              "neighborhood": "Prospect Park, Brooklyn",
+              "nearest_subway": "Botanic Garden \u00b7 5 min walk"
+            },
+            "cluster": 4,
+            "cluster_name": "Free parks & outdoors \u00b7 outdoor, family-friendly \u00b7 Citywide",
+            "lat": 40.6685881,
+            "lng": -73.9628943,
+            "maps_uri": "https://maps.google.com/?cid=10690781181489254947&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Fay",
+              "Gus",
+              "Ivy"
+            ]
+          },
+          {
+            "id": "ChIJiznSz3hbwokR0NqJga6wZU8",
+            "name": "Sweet Expressions (Kingston Avenue)",
+            "category": "Cafes & Desserts",
+            "type_group": "Ice cream & desserts",
+            "fields": {
+              "type": "Ice Cream Shop",
+              "price_range": "$ (estimated)",
+              "rating": "4.5\u2605 (849)",
+              "neighborhood": "Crown Heights (South), Brooklyn",
+              "open_until": "Open until 12 AM",
+              "summary": "Kosher ice cream and candy shop offering a wide selection of sweets and smoothies.",
+              "tags": [
+                "Kid-friendly"
+              ]
+            },
+            "cluster": 26,
+            "cluster_name": "Budget cafes & desserts \u00b7 late-night \u00b7 Citywide",
+            "lat": 40.668332400000004,
+            "lng": -73.94254269999999,
+            "maps_uri": "https://maps.google.com/?cid=5721173165188176592&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Hal"
+            ]
+          }
+        ],
+        "covers": [
+          "Fay",
+          "Gus",
+          "Hal",
+          "Ivy"
+        ],
+        "missing": [],
+        "walk_m": 1716,
+        "score": -1.7584
+      },
+      {
+        "stops": [
+          {
+            "id": "ChIJO_u6bolZwokRgxrbaMZJNeM",
+            "name": "WNYC Transmitter Park",
+            "category": "Parks & Outdoors",
+            "type_group": "Parks",
+            "fields": {
+              "type": "Park",
+              "free": "Free",
+              "rating": "4.7\u2605 (1,687)",
+              "neighborhood": "Greenpoint, Brooklyn",
+              "nearest_subway": "Greenpoint Av \u00b7 7 min walk"
+            },
+            "cluster": 4,
+            "cluster_name": "Free parks & outdoors \u00b7 outdoor, family-friendly \u00b7 Citywide",
+            "lat": 40.7298447,
+            "lng": -73.9607685,
+            "maps_uri": "https://maps.google.com/?cid=16372073136886848131&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Fay",
+              "Gus",
+              "Ivy"
+            ]
+          },
+          {
+            "id": "ChIJP0nBx11ZwokRI8-FB1ZtiQA",
+            "name": "Martha's Country Bakery",
+            "category": "Cafes & Desserts",
+            "type_group": "Bakeries & pastries",
+            "fields": {
+              "type": "Bakery",
+              "price_range": "$10\u201320 per person",
+              "rating": "4.5\u2605 (1,800)",
+              "neighborhood": "Williamsburg, Brooklyn",
+              "open_until": "Open until 12 AM",
+              "summary": "Cozy Brooklyn bakery featuring an extensive selection of cheesecakes and cakes."
+            },
+            "cluster": 26,
+            "cluster_name": "Budget cafes & desserts \u00b7 late-night \u00b7 Citywide",
+            "lat": 40.7180062,
+            "lng": -73.9573097,
+            "maps_uri": "https://maps.google.com/?cid=38682288070184739&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Hal"
+            ]
+          }
+        ],
+        "covers": [
+          "Fay",
+          "Gus",
+          "Hal",
+          "Ivy"
+        ],
+        "missing": [],
+        "walk_m": 1346,
+        "score": -1.7603
+      },
+      {
+        "stops": [
+          {
+            "id": "ChIJhTKnW1pfwokRybwkvof4QWs",
+            "name": "Astoria Park",
+            "category": "Parks & Outdoors",
+            "type_group": "Parks",
+            "fields": {
+              "type": "Park",
+              "free": "Free",
+              "rating": "4.7\u2605 (13,137)",
+              "neighborhood": "Astoria Park, Queens",
+              "nearest_subway": "Astoria-Ditmars Blvd \u00b7 12 min walk"
+            },
+            "cluster": 4,
+            "cluster_name": "Free parks & outdoors \u00b7 outdoor, family-friendly \u00b7 Citywide",
+            "lat": 40.7785364,
+            "lng": -73.92283359999999,
+            "maps_uri": "https://maps.google.com/?cid=7728731697438833865&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Fay",
+              "Gus",
+              "Ivy"
+            ]
+          },
+          {
+            "id": "ChIJryfm0ANfwokRKmLgd0SdgIY",
+            "name": "Serano Bakery Astoria",
+            "category": "Cafes & Desserts",
+            "type_group": "Bakeries & pastries",
+            "fields": {
+              "type": "Bakery",
+              "price_range": "$1\u201310 per person",
+              "rating": "5.0\u2605 (245)",
+              "neighborhood": "Astoria (Central), Queens",
+              "open_until": "Open until 10:30 PM",
+              "summary": "Welcoming Greek bakery featuring fresh pastries and artisanal gelato."
+            },
+            "cluster": 26,
+            "cluster_name": "Budget cafes & desserts \u00b7 late-night \u00b7 Citywide",
+            "lat": 40.765012399999996,
+            "lng": -73.9178297,
+            "maps_uri": "https://maps.google.com/?cid=9691919315495838250&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+            "for": [
+              "Hal"
+            ]
+          }
+        ],
+        "covers": [
+          "Fay",
+          "Gus",
+          "Hal",
+          "Ivy"
+        ],
+        "missing": [],
+        "walk_m": 1559,
+        "score": -1.7796
+      }
+    ],
+    "plans_considered": 4687,
+    "candidates": 96,
+    "clusters_used": [
+      4,
+      5,
+      14,
+      26
+    ]
+  }
+}

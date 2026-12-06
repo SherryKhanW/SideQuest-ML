@@ -1,0 +1,79 @@
+split copied from v1: train 36,352  test 9,088
+rating prior 4.353; borough centres Bronx (40.849, -73.883), Brooklyn (40.662, -73.963), Manhattan (40.754, -73.982), Queens (40.729, -73.849), Staten Island (40.590, -74.137)
+wrote feature_spec_v2.json, split.csv
+575 feasible user queries (v1 had 575)
+w_loc=1.0 k= 25  recall@10=0.966  ARI=0.834  sil=0.471  SSE/k1=0.101  smallest=0.0001  [2s]
+w_loc=1.0 k= 40  recall@10=0.931  ARI=0.870  sil=0.470  SSE/k1=0.074  smallest=0.0038  [3s]
+w_loc=1.0 k= 60  recall@10=0.868  ARI=0.815  sil=0.405  SSE/k1=0.057  smallest=0.0015  [5s]
+w_loc=1.0 k= 80  recall@10=0.864  ARI=0.797  sil=0.344  SSE/k1=0.047  smallest=0.0015  [7s]
+w_loc=2.0 k= 25  recall@10=0.935  ARI=0.707  sil=0.377  SSE/k1=0.141  smallest=0.0055  [8s]
+w_loc=2.0 k= 40  recall@10=0.882  ARI=0.736  sil=0.366  SSE/k1=0.110  smallest=0.0053  [10s]
+w_loc=2.0 k= 60  recall@10=0.890  ARI=0.738  sil=0.313  SSE/k1=0.088  smallest=0.0038  [12s]
+w_loc=2.0 k= 80  recall@10=0.851  ARI=0.764  sil=0.314  SSE/k1=0.074  smallest=0.0021  [15s]
+w_loc=4.0 k= 25  recall@10=0.943  ARI=0.734  sil=0.322  SSE/k1=0.214  smallest=0.0054  [16s]
+w_loc=4.0 k= 40  recall@10=0.909  ARI=0.752  sil=0.278  SSE/k1=0.167  smallest=0.0046  [18s]
+w_loc=4.0 k= 60  recall@10=0.902  ARI=0.765  sil=0.288  SSE/k1=0.133  smallest=0.0033  [20s]
+w_loc=4.0 k= 80  recall@10=0.866  ARI=0.747  sil=0.288  SSE/k1=0.114  smallest=0.0019  [23s]
+w_loc=6.0 k= 25  recall@10=0.909  ARI=0.844  sil=0.285  SSE/k1=0.248  smallest=0.0135  [25s]
+w_loc=6.0 k= 40  recall@10=0.863  ARI=0.773  sil=0.282  SSE/k1=0.192  smallest=0.0072  [27s]
+w_loc=6.0 k= 60  recall@10=0.884  ARI=0.712  sil=0.276  SSE/k1=0.154  smallest=0.0032  [29s]
+w_loc=6.0 k= 80  recall@10=0.885  ARI=0.699  sil=0.262  SSE/k1=0.131  smallest=0.0024  [32s]
+
+selected: w_loc 1.0, k 40 (recall@10 0.931, ARI 0.870)
+wrote model_v2.json, sweep_v2.csv, cluster_profiles_v2.md  [32s]
+
+== A wants a restaurant, B wants the outdoors (Brooklyn, Friday 7:30pm)
+  1. Khaosan [Restaurants] (for A) + Brooklyn Heights Promenade [Parks & Outdoors] (for B) · 356 m apart · covers A, B
+  2. Cobble Hill Park [Parks & Outdoors] (for B) + Zabb PuTawn Brooklyn [Restaurants] (for A) · 291 m apart · covers A, B
+  3. konya NYC [Restaurants] (for A) + Domino Park [Parks & Outdoors] (for B) · 279 m apart · covers A, B
+  4. Washington Park [Parks & Outdoors] (for B) + One More Charm [Restaurants] (for A) · 618 m apart · covers A, B
+  5. SUKH [Restaurants] (for A) + Fort Greene Park [Parks & Outdoors] (for B) · 473 m apart · covers A, B
+  6. Mount Prospect Park [Parks & Outdoors] (for B) + Lowerline [Restaurants] (for A) · 411 m apart · covers A, B
+  7. Muse Thai [Restaurants] (for A) + Dr. Ronald McNair Park [Parks & Outdoors] (for B) · 654 m apart · covers A, B
+  8. Entranceway to the Brooklyn Heights Promenade [Parks & Outdoors] (for B) + Mazzat [Restaurants] (for A) · 1,206 m apart · covers A, B
+
+== Friday night in Manhattan, mixed budgets
+  1. Tara Mor | NYC [Bars & Nightlife] (for Ana, Chi) + Wanglang NYC [Restaurants] (for Ben, Chi, Eli) + Madison Square Garden [Shows & Live Events] (for Dev) · 807 m apart · covers Ana, Ben, Chi, Dev, Eli
+  2. ThongLor New York [Restaurants] (for Ben, Chi, Eli) + Jazzcultural [Bars & Nightlife] (for Ana, Chi) + Eric Wyatt Quartet [Shows & Live Events, event] (for Dev) · 517 m apart · covers Ana, Ben, Chi, Dev, Eli
+  3. DB Coopers [Bars & Nightlife] (for Ana, Chi) + Stage 42 [Shows & Live Events] (for Dev) + Sushi Star [Restaurants] (for Ben, Chi, Eli) · 497 m apart · covers Ana, Ben, Chi, Dev, Eli
+  4. KRAAM Thai [Restaurants] (for Ben, Chi, Eli) + Hoops Cabaret [Bars & Nightlife] (for Ana, Chi) + Aladdin [Shows & Live Events, event] (for Dev) · 1,232 m apart · covers Ana, Ben, Chi, Dev, Eli
+  5. Kuu [Restaurants] (for Ben, Chi, Eli) + Shaken Not Stirred [Bars & Nightlife] (for Ana, Chi) + Christmas Spectacular Starring The Radio City Rockettes [Shows & Live Events, event] (for Dev) · 2,220 m apart · covers Ana, Ben, Chi, Dev, Eli
+  6. The Dickens [Bars & Nightlife] (for Ana, Chi) + Zoob Zib Thai Authentic Noodle Bar [Restaurants] (for Ben, Chi, Eli) + Winter Garden Theatre [Shows & Live Events] (for Dev) · 1,312 m apart · covers Ana, Ben, Chi, Dev, Eli
+  7. Crave Sushi Bar [Restaurants] (for Ben, Chi, Eli) + Turtle Bay Tavern [Bars & Nightlife] (for Ana, Chi) + Christmas Spectacular Starring The Radio City Rockettes [Shows & Live Events, event] (for Dev) · 1,231 m apart · covers Ana, Ben, Chi, Dev, Eli
+  8. Thai Villa [Restaurants] (for Ben, Chi, Eli) + POP Karaoke | Koreatown NYC [Bars & Nightlife] (for Ana, Chi) + Buster Williams Quartet [Shows & Live Events, event] (for Dev) · 2,480 m apart · covers Ana, Ben, Chi, Dev, Eli
+
+== Sunday morning with kids in Queens/Brooklyn
+  1. Domino Park [Parks & Outdoors] (for Fay, Gus, Ivy) + Bertoni Gelato [Cafes & Desserts] (for Hal) · 274 m apart · covers Fay, Gus, Hal, Ivy
+  2. Moka Mo - Williamsburg [Cafes & Desserts] (for Hal) + Substance Skatepark Brooklyn [Parks & Outdoors] (for Fay, Gus, Ivy) · 1,348 m apart · covers Fay, Gus, Hal, Ivy
+  3. Gshmak Bakery & Cafe [Cafes & Desserts] (for Hal) + Greenway Botanical Garden at the Naval Cemetery [Parks & Outdoors] (for Fay, Gus, Ivy) · 576 m apart · covers Fay, Gus, Hal, Ivy
+  4. Here Bk [Cafes & Desserts] (for Hal) + Msgr. McGolrick Park [Parks & Outdoors] (for Fay, Gus, Ivy) · 1,179 m apart · covers Fay, Gus, Hal, Ivy
+  5. Jesse Owens Playground [Parks & Outdoors] (for Fay, Gus, Ivy) + Bora Bora Smoothie Cafe - Flushing Ave [Cafes & Desserts] (for Hal) · 1,320 m apart · covers Fay, Gus, Hal, Ivy
+  6. Japanese Hill-and-Pond Garden [Parks & Outdoors] (for Fay, Gus, Ivy) + Sweet Expressions (Kingston Avenue) [Cafes & Desserts] (for Hal) · 1,716 m apart · covers Fay, Gus, Hal, Ivy
+  7. WNYC Transmitter Park [Parks & Outdoors] (for Fay, Gus, Ivy) + Martha's Country Bakery [Cafes & Desserts] (for Hal) · 1,346 m apart · covers Fay, Gus, Hal, Ivy
+  8. Astoria Park [Parks & Outdoors] (for Fay, Gus, Ivy) + Serano Bakery Astoria [Cafes & Desserts] (for Hal) · 1,559 m apart · covers Fay, Gus, Hal, Ivy
+
+wrote outings_demo.md / .json
+held-out catalog: 9,088 test places (v1 split), no events
+  100 rooms
+  200 rooms
+  300 rooms
+  400 rooms
+  500 rooms
+                      cards  all_cover  member_cover  rooms_full_plan  worst_member_share  breaks_limit  over_someones_budget  people_over_per_place  max_levels_over  km_between  avg_rating  distinct_places  ms_median
+approach                                                                                                                                                                                                                 
+v1 single places      9.276      0.180         0.536            0.242               0.351         0.000                 0.000                  0.000            0.000         NaN       4.580            9.276     14.599
+v1 paired by user     4.674      0.459         0.753            0.594               0.531         0.000                 0.000                  0.000            0.000       6.847       4.580            9.276     14.599
+popularity + nearest  7.072      0.669         0.851            0.786               0.675         0.000                 0.249                  0.314            0.687       2.379       4.398           15.206      4.584
+k=1 + optimizer       6.984      0.798         0.930            0.798               0.803         0.000                 0.321                  0.400            0.719       1.611       4.586           14.124     20.545
+v2 outings            6.984      0.798         0.930            0.798               0.802         0.000                 0.317                  0.394            0.713       1.680       4.555           14.054     20.310
+
+**v2 − v1, cards that suit everyone:** +62 percentage points (95% bootstrap CI +58 to +66); vs v1 paired by hand +34 points (CI +30 to +38).
+Rooms of 3+ people only, cards that suit everyone: v1 single places 11%, v1 paired by user 37%, popularity + nearest 61%, k=1 + optimizer 77%, v2 outings 77%.
+Rooms where v2 has no plan for everyone: 101 of 500; 90 a member has nothing feasible, 11 needs more than 3 places (among the held-out places, at that time and in those boroughs).
+
+Single-person check (v1's 575 held-out queries, nearest cluster(s) vs searching every place):
+recall@10 v1 0.960 (k=25) · v2 0.931 (k=40, location weight 1.0); stability (ARI) v1 0.856 · v2 0.870.
+
+Opening hours: every approach is judged by v2's rule (open at the time, not closing within 30 minutes). v1 itself requires 90 minutes, so it passes this too.
+........                                                                 [100%]
+8 passed in 3.10s
