@@ -1,0 +1,382 @@
+{
+  "activity_count": 47077,
+  "feature_dimensions": 21,
+  "fixed_policy": {
+    "personal_logistic_C": 3.0,
+    "group_score": "product of individual acceptance probabilities",
+    "online_sgd_learning_rate": 0.08,
+    "deck_size": 8,
+    "max_rounds": 5
+  },
+  "groups_per_seed": 500,
+  "seed_results": [
+    {
+      "seed": 20261210,
+      "groups_evaluated": 500,
+      "mean_feasible_pool": 5469.728,
+      "heldout_individual_auc": 0.8185619133023547,
+      "random": {
+        "recommender": "random",
+        "groups": 500,
+        "agreement_rate": 0.048,
+        "majority_agreement_rate": 0.552,
+        "round1_agreement": 0.008,
+        "unanimous_agreement_by_round": {
+          "1": 0.008,
+          "2": 0.022,
+          "3": 0.028,
+          "4": 0.038,
+          "5": 0.048
+        },
+        "majority_agreement_by_round": {
+          "1": 0.154,
+          "2": 0.276,
+          "3": 0.39,
+          "4": 0.468,
+          "5": 0.552
+        },
+        "unanimous_80pct_target": {
+          "target_unanimous_rate": 0.8,
+          "achieved_within_limit": false,
+          "rounds_needed": null,
+          "activities_needed": null,
+          "shortfall_percentage_points": 0.752,
+          "additional_unanimous_groups_needed_in_sample": 376
+        },
+        "average_rounds": 4.904,
+        "activities_presented": 39.232,
+        "average_activities_per_round": 8.0,
+        "votes_collected": 156.928,
+        "acceptance_rate": 0.18775833333333333,
+        "final_satisfaction": 1.0,
+        "minimum_satisfaction": 1.0
+      },
+      "learned": {
+        "recommender": "selected_individual_embedding_recommender",
+        "groups": 500,
+        "agreement_rate": 0.48,
+        "majority_agreement_rate": 0.992,
+        "round1_agreement": 0.212,
+        "unanimous_agreement_by_round": {
+          "1": 0.212,
+          "2": 0.316,
+          "3": 0.39,
+          "4": 0.448,
+          "5": 0.48
+        },
+        "majority_agreement_by_round": {
+          "1": 0.81,
+          "2": 0.928,
+          "3": 0.966,
+          "4": 0.982,
+          "5": 0.992
+        },
+        "unanimous_80pct_target": {
+          "target_unanimous_rate": 0.8,
+          "achieved_within_limit": false,
+          "rounds_needed": null,
+          "activities_needed": null,
+          "shortfall_percentage_points": 0.32000000000000006,
+          "additional_unanimous_groups_needed_in_sample": 160
+        },
+        "average_rounds": 3.634,
+        "activities_presented": 29.072,
+        "average_activities_per_round": 8.0,
+        "votes_collected": 116.288,
+        "acceptance_rate": 0.4758510416666667,
+        "final_satisfaction": 1.0,
+        "minimum_satisfaction": 1.0
+      },
+      "paired_group_bootstrap_95pct_ci": {
+        "agreement_rate": [
+          0.386,
+          0.476
+        ],
+        "average_rounds_reduced": [
+          1.12195,
+          1.4100499999999996
+        ],
+        "activities_reduced": [
+          8.9756,
+          11.280399999999997
+        ]
+      }
+    },
+    {
+      "seed": 20261211,
+      "groups_evaluated": 500,
+      "mean_feasible_pool": 5633.19,
+      "heldout_individual_auc": 0.8166190247700349,
+      "random": {
+        "recommender": "random",
+        "groups": 500,
+        "agreement_rate": 0.048,
+        "majority_agreement_rate": 0.512,
+        "round1_agreement": 0.008,
+        "unanimous_agreement_by_round": {
+          "1": 0.008,
+          "2": 0.018,
+          "3": 0.032,
+          "4": 0.04,
+          "5": 0.048
+        },
+        "majority_agreement_by_round": {
+          "1": 0.16,
+          "2": 0.248,
+          "3": 0.346,
+          "4": 0.438,
+          "5": 0.512
+        },
+        "unanimous_80pct_target": {
+          "target_unanimous_rate": 0.8,
+          "achieved_within_limit": false,
+          "rounds_needed": null,
+          "activities_needed": null,
+          "shortfall_percentage_points": 0.752,
+          "additional_unanimous_groups_needed_in_sample": 376
+        },
+        "average_rounds": 4.902,
+        "activities_presented": 39.216,
+        "average_activities_per_round": 8.0,
+        "votes_collected": 156.864,
+        "acceptance_rate": 0.1788697916666667,
+        "final_satisfaction": 1.0,
+        "minimum_satisfaction": 1.0
+      },
+      "learned": {
+        "recommender": "selected_individual_embedding_recommender",
+        "groups": 500,
+        "agreement_rate": 0.488,
+        "majority_agreement_rate": 0.982,
+        "round1_agreement": 0.226,
+        "unanimous_agreement_by_round": {
+          "1": 0.226,
+          "2": 0.324,
+          "3": 0.406,
+          "4": 0.468,
+          "5": 0.488
+        },
+        "majority_agreement_by_round": {
+          "1": 0.82,
+          "2": 0.916,
+          "3": 0.952,
+          "4": 0.978,
+          "5": 0.982
+        },
+        "unanimous_80pct_target": {
+          "target_unanimous_rate": 0.8,
+          "achieved_within_limit": false,
+          "rounds_needed": null,
+          "activities_needed": null,
+          "shortfall_percentage_points": 0.31200000000000006,
+          "additional_unanimous_groups_needed_in_sample": 156
+        },
+        "average_rounds": 3.576,
+        "activities_presented": 28.608,
+        "average_activities_per_round": 8.0,
+        "votes_collected": 114.432,
+        "acceptance_rate": 0.47230312500000005,
+        "final_satisfaction": 1.0,
+        "minimum_satisfaction": 1.0
+      },
+      "paired_group_bootstrap_95pct_ci": {
+        "agreement_rate": [
+          0.394,
+          0.4860499999999997
+        ],
+        "average_rounds_reduced": [
+          1.176,
+          1.476
+        ],
+        "activities_reduced": [
+          9.408,
+          11.808
+        ]
+      }
+    },
+    {
+      "seed": 20261212,
+      "groups_evaluated": 500,
+      "mean_feasible_pool": 5818.722,
+      "heldout_individual_auc": 0.8089845595752002,
+      "random": {
+        "recommender": "random",
+        "groups": 500,
+        "agreement_rate": 0.052,
+        "majority_agreement_rate": 0.562,
+        "round1_agreement": 0.01,
+        "unanimous_agreement_by_round": {
+          "1": 0.01,
+          "2": 0.02,
+          "3": 0.036,
+          "4": 0.044,
+          "5": 0.052
+        },
+        "majority_agreement_by_round": {
+          "1": 0.2,
+          "2": 0.32,
+          "3": 0.412,
+          "4": 0.492,
+          "5": 0.562
+        },
+        "unanimous_80pct_target": {
+          "target_unanimous_rate": 0.8,
+          "achieved_within_limit": false,
+          "rounds_needed": null,
+          "activities_needed": null,
+          "shortfall_percentage_points": 0.748,
+          "additional_unanimous_groups_needed_in_sample": 374
+        },
+        "average_rounds": 4.89,
+        "activities_presented": 39.12,
+        "average_activities_per_round": 8.0,
+        "votes_collected": 156.48,
+        "acceptance_rate": 0.19241041666666667,
+        "final_satisfaction": 1.0,
+        "minimum_satisfaction": 1.0
+      },
+      "learned": {
+        "recommender": "selected_individual_embedding_recommender",
+        "groups": 500,
+        "agreement_rate": 0.498,
+        "majority_agreement_rate": 0.978,
+        "round1_agreement": 0.256,
+        "unanimous_agreement_by_round": {
+          "1": 0.256,
+          "2": 0.342,
+          "3": 0.404,
+          "4": 0.462,
+          "5": 0.498
+        },
+        "majority_agreement_by_round": {
+          "1": 0.802,
+          "2": 0.91,
+          "3": 0.952,
+          "4": 0.972,
+          "5": 0.978
+        },
+        "unanimous_80pct_target": {
+          "target_unanimous_rate": 0.8,
+          "achieved_within_limit": false,
+          "rounds_needed": null,
+          "activities_needed": null,
+          "shortfall_percentage_points": 0.30200000000000005,
+          "additional_unanimous_groups_needed_in_sample": 151
+        },
+        "average_rounds": 3.536,
+        "activities_presented": 28.288,
+        "average_activities_per_round": 8.0,
+        "votes_collected": 113.152,
+        "acceptance_rate": 0.4772739583333333,
+        "final_satisfaction": 1.0,
+        "minimum_satisfaction": 1.0
+      },
+      "paired_group_bootstrap_95pct_ci": {
+        "agreement_rate": [
+          0.39995,
+          0.49
+        ],
+        "average_rounds_reduced": [
+          1.1979499999999998,
+          1.5020499999999997
+        ],
+        "activities_reduced": [
+          9.583599999999999,
+          12.016399999999997
+        ]
+      }
+    },
+    {
+      "seed": 20261213,
+      "groups_evaluated": 500,
+      "mean_feasible_pool": 5768.972,
+      "heldout_individual_auc": 0.8187757871300699,
+      "random": {
+        "recommender": "random",
+        "groups": 500,
+        "agreement_rate": 0.044,
+        "majority_agreement_rate": 0.532,
+        "round1_agreement": 0.008,
+        "unanimous_agreement_by_round": {
+          "1": 0.008,
+          "2": 0.018,
+          "3": 0.024,
+          "4": 0.034,
+          "5": 0.044
+        },
+        "majority_agreement_by_round": {
+          "1": 0.166,
+          "2": 0.292,
+          "3": 0.372,
+          "4": 0.462,
+          "5": 0.532
+        },
+        "unanimous_80pct_target": {
+          "target_unanimous_rate": 0.8,
+          "achieved_within_limit": false,
+          "rounds_needed": null,
+          "activities_needed": null,
+          "shortfall_percentage_points": 0.756,
+          "additional_unanimous_groups_needed_in_sample": 378
+        },
+        "average_rounds": 4.916,
+        "activities_presented": 39.328,
+        "average_activities_per_round": 8.0,
+        "votes_collected": 157.312,
+        "acceptance_rate": 0.186196875,
+        "final_satisfaction": 1.0,
+        "minimum_satisfaction": 1.0
+      },
+      "learned": {
+        "recommender": "selected_individual_embedding_recommender",
+        "groups": 500,
+        "agreement_rate": 0.5,
+        "majority_agreement_rate": 0.978,
+        "round1_agreement": 0.248,
+        "unanimous_agreement_by_round": {
+          "1": 0.248,
+          "2": 0.348,
+          "3": 0.406,
+          "4": 0.466,
+          "5": 0.5
+        },
+        "majority_agreement_by_round": {
+          "1": 0.796,
+          "2": 0.896,
+          "3": 0.952,
+          "4": 0.972,
+          "5": 0.978
+        },
+        "unanimous_80pct_target": {
+          "target_unanimous_rate": 0.8,
+          "achieved_within_limit": false,
+          "rounds_needed": null,
+          "activities_needed": null,
+          "shortfall_percentage_points": 0.30000000000000004,
+          "additional_unanimous_groups_needed_in_sample": 150
+        },
+        "average_rounds": 3.532,
+        "activities_presented": 28.256,
+        "average_activities_per_round": 8.0,
+        "votes_collected": 113.024,
+        "acceptance_rate": 0.47230104166666664,
+        "final_satisfaction": 1.0,
+        "minimum_satisfaction": 1.0
+      },
+      "paired_group_bootstrap_95pct_ci": {
+        "agreement_rate": [
+          0.414,
+          0.504
+        ],
+        "average_rounds_reduced": [
+          1.232,
+          1.54
+        ],
+        "activities_reduced": [
+          9.856,
+          12.32
+        ]
+      }
+    }
+  ]
+}

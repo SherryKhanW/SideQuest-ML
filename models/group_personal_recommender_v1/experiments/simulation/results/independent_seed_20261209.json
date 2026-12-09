@@ -1,0 +1,194 @@
+{
+  "benchmark": "real_nyc_activity_catalog_synthetic_preference_group_recommender",
+  "seed": 20261209,
+  "activities": 47077,
+  "activity_feature_dimensions": 21,
+  "users": 320,
+  "groups_requested": 1000,
+  "groups_evaluated": 1000,
+  "group_size": 4,
+  "group_composition": "persistent users; two same-category, one adjacent-category, one other-category member",
+  "mean_feasible_candidate_pool": 5683.655,
+  "hard_filters": {
+    "borough": true,
+    "known_hours_and_event_schedule": true,
+    "wheelchair_when_requested": true,
+    "invalid_catalog_items": true,
+    "price": "soft preference only; never excluded by price",
+    "unknown_place_hours": "allowed"
+  },
+  "simulated_training": {
+    "train_interactions_per_user": 80,
+    "heldout_interactions_per_user": 16,
+    "total_training_interactions": 25600,
+    "personal_embedding_dimension": 21,
+    "personal_logistic_C": 3.0,
+    "heldout_log_loss": 0.38588328959907175,
+    "heldout_auc": 0.8060738526045954,
+    "note": "These are synthetic preference labels generated from the same feature family used by the model.",
+    "no_information_reference_auc": 0.5,
+    "constant_half_probability_log_loss": 0.6931471805599453,
+    "heldout_metric_aggregation": "pooled user/activity pairs; 16 held-out responses per person",
+    "seeded_random_score_auc": 0.49526065472559677,
+    "random_score_seed": 20351210
+  },
+  "recommendation_policy": {
+    "member_probability": "sigmoid(person_embedding dot activity_embedding + person_bias)",
+    "group_score": "product of each member's Yes probability; computed as sum of log probabilities",
+    "deck_size": 8,
+    "maximum_rounds": 5,
+    "online_update": "eight logistic-SGD steps per member after each displayed deck",
+    "online_learning_rate": 0.08,
+    "group_embedding": null
+  },
+  "metrics": {
+    "random": {
+      "recommender": "random_same_feasible_pools",
+      "groups": 1000,
+      "agreement_rate": 0.049,
+      "majority_agreement_rate": 0.528,
+      "round1_agreement": 0.011,
+      "unanimous_agreement_by_round": {
+        "1": 0.011,
+        "2": 0.023,
+        "3": 0.031,
+        "4": 0.039,
+        "5": 0.049
+      },
+      "majority_agreement_by_round": {
+        "1": 0.162,
+        "2": 0.295,
+        "3": 0.394,
+        "4": 0.463,
+        "5": 0.528
+      },
+      "unanimous_80pct_target": {
+        "target_unanimous_rate": 0.8,
+        "achieved_within_limit": false,
+        "rounds_needed": null,
+        "activities_needed": null,
+        "shortfall_percentage_points": 0.751,
+        "additional_unanimous_groups_needed_in_sample": 751
+      },
+      "average_rounds": 4.896,
+      "activities_presented": 39.168,
+      "average_activities_per_round": 8.0,
+      "votes_collected": 156.672,
+      "acceptance_rate": 0.18570677083333334,
+      "final_satisfaction": 1.0,
+      "minimum_satisfaction": 1.0,
+      "average_rounds_to_first_unanimous_activity": 4.896,
+      "average_activities_to_first_unanimous_activity": 39.168,
+      "average_rounds_to_first_3_of_4_yes_activity": 3.686,
+      "average_activities_to_first_3_of_4_yes_activity": 29.488,
+      "average_member_yes_rate_on_shown_activities": 0.18570677083333334
+    },
+    "learned": {
+      "recommender": "individual_logistic_embeddings_product_score",
+      "groups": 1000,
+      "agreement_rate": 0.524,
+      "majority_agreement_rate": 0.986,
+      "round1_agreement": 0.273,
+      "unanimous_agreement_by_round": {
+        "1": 0.273,
+        "2": 0.372,
+        "3": 0.441,
+        "4": 0.489,
+        "5": 0.524
+      },
+      "majority_agreement_by_round": {
+        "1": 0.846,
+        "2": 0.934,
+        "3": 0.971,
+        "4": 0.983,
+        "5": 0.986
+      },
+      "unanimous_80pct_target": {
+        "target_unanimous_rate": 0.8,
+        "achieved_within_limit": false,
+        "rounds_needed": null,
+        "activities_needed": null,
+        "shortfall_percentage_points": 0.276,
+        "additional_unanimous_groups_needed_in_sample": 276
+      },
+      "average_rounds": 3.425,
+      "activities_presented": 27.4,
+      "average_activities_per_round": 8.0,
+      "votes_collected": 109.6,
+      "acceptance_rate": 0.48711197916666665,
+      "final_satisfaction": 1.0,
+      "minimum_satisfaction": 1.0,
+      "average_rounds_to_first_unanimous_activity": 3.425,
+      "average_activities_to_first_unanimous_activity": 27.4,
+      "average_rounds_to_first_3_of_4_yes_activity": 1.266,
+      "average_activities_to_first_3_of_4_yes_activity": 10.128,
+      "average_member_yes_rate_on_shown_activities": 0.48711197916666665
+    },
+    "oracle_reference_not_a_bound": {
+      "recommender": "simulator_hidden_preference_reference",
+      "groups": 1000,
+      "agreement_rate": 0.625,
+      "majority_agreement_rate": 0.993,
+      "round1_agreement": 0.376,
+      "unanimous_agreement_by_round": {
+        "1": 0.376,
+        "2": 0.488,
+        "3": 0.551,
+        "4": 0.594,
+        "5": 0.625
+      },
+      "majority_agreement_by_round": {
+        "1": 0.915,
+        "2": 0.972,
+        "3": 0.984,
+        "4": 0.989,
+        "5": 0.993
+      },
+      "unanimous_80pct_target": {
+        "target_unanimous_rate": 0.8,
+        "achieved_within_limit": false,
+        "rounds_needed": null,
+        "activities_needed": null,
+        "shortfall_percentage_points": 0.17500000000000004,
+        "additional_unanimous_groups_needed_in_sample": 175
+      },
+      "average_rounds": 2.991,
+      "activities_presented": 23.928,
+      "average_activities_per_round": 8.0,
+      "votes_collected": 95.712,
+      "acceptance_rate": 0.531228125,
+      "final_satisfaction": 1.0,
+      "minimum_satisfaction": 1.0,
+      "average_rounds_to_first_unanimous_activity": 2.991,
+      "average_activities_to_first_unanimous_activity": 23.928,
+      "average_rounds_to_first_3_of_4_yes_activity": 1.1400000000000001,
+      "average_activities_to_first_3_of_4_yes_activity": 9.120000000000001,
+      "average_member_yes_rate_on_shown_activities": 0.531228125
+    }
+  },
+  "lift_over_random": {
+    "unanimous_agreement_percentage_points": 47.5,
+    "rounds_saved": 1.471,
+    "activities_saved": 11.768
+  },
+  "paired_group_bootstrap_95pct_ci": {
+    "agreement_rate": [
+      0.442,
+      0.507
+    ],
+    "average_rounds_reduced": [
+      1.366,
+      1.577
+    ],
+    "activities_reduced": [
+      10.928,
+      12.616
+    ]
+  },
+  "limitations": [
+    "People and votes are simulated; group results are not real-user outcomes.",
+    "The simulator and logistic model share a linear feature-based preference structure, which favors the model.",
+    "The group bootstrap resamples sessions; repeated users mean it is not a user-clustered population interval.",
+    "The 80 train / 16 held-out interaction counts are benchmark settings, not validated product requirements."
+  ]
+}
