@@ -26,6 +26,7 @@ if str(REPO_ROOT) not in sys.path:
 from app.catalog import CatalogSnapshot, load_catalog
 from app.features import FEATURE_DIMENSION, FEATURE_SCHEMA_VERSION
 from app.ranking import (
+    MEMBER_COVER_SUFFIX,
     RANKER_VERSION,
     score_candidates,
 )
@@ -117,6 +118,11 @@ def _fingerprint(request: RecommendationRequest, eligible: list[str], excluded: 
         "deck_size": request.deck_size,
         "feature_schema_version": request.feature_schema_version,
     }
+    if request.member_categories is not None:
+        canonical["member_categories"] = {
+            member_id: sorted(set(categories))
+            for member_id, categories in request.member_categories.items()
+        }
     payload = json.dumps(canonical, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
@@ -186,6 +192,9 @@ def recommendations(request: RecommendationRequest) -> RecommendationResponse:
         raise HTTPException(status_code=409, detail="Unsupported activity feature schema")
     if len(set(request.member_ids)) != len(request.member_ids):
         raise HTTPException(status_code=422, detail="Group member IDs must be unique")
+    if request.member_categories and not set(request.member_categories) <= set(request.member_ids):
+        raise HTTPException(status_code=422, detail="member_categories keys must be group member IDs")
+    ranker_version = RANKER_VERSION + (MEMBER_COVER_SUFFIX if request.member_categories else "")
 
     catalog = _catalog()
     db = _require_db()
@@ -261,6 +270,7 @@ def recommendations(request: RecommendationRequest) -> RecommendationResponse:
                 request.threshold,
                 request.deck_size,
                 int(fingerprint[:16], 16),
+                member_categories=request.member_categories,
             )
             if not ordered_indices:
                 raise HTTPException(status_code=422, detail="No rankable activities")
@@ -279,7 +289,7 @@ def recommendations(request: RecommendationRequest) -> RecommendationResponse:
                 eligible_pool_size=len(candidate_ids),
                 required_yes_count=required_yes_count,
                 mode=mode,
-                ranker_version=RANKER_VERSION,
+                ranker_version=ranker_version,
                 feature_schema_version=FEATURE_SCHEMA_VERSION,
             )
             connection.execute(
@@ -292,7 +302,7 @@ def recommendations(request: RecommendationRequest) -> RecommendationResponse:
                     "round_id": request.round_id,
                     "fingerprint": fingerprint,
                     "response": json.dumps(response.model_dump()),
-                    "ranker": RANKER_VERSION,
+                    "ranker": ranker_version,
                 },
             )
             # Snapshot the exact item vector used at recommendation time. This
@@ -309,7 +319,7 @@ def recommendations(request: RecommendationRequest) -> RecommendationResponse:
                         "activity_id": item.activity_id,
                         "feature_schema_version": FEATURE_SCHEMA_VERSION,
                         "feature_snapshot": catalog.features[item_index].astype(float).tolist(),
-                    "ranker_version": RANKER_VERSION,
+                    "ranker_version": ranker_version,
                         "rank_position": item.position,
                     })
             connection.execute(

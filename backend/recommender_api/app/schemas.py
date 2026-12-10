@@ -17,6 +17,10 @@ class RecommendationRequest(BaseModel):
     exclude_activity_ids: list[str] = Field(default_factory=list, max_length=20_000)
     deck_size: int = Field(default=8, ge=1, le=30)
     feature_schema_version: str = Field(default=FEATURE_SCHEMA_VERSION, min_length=1, max_length=80)
+    # Optional: each member's chosen activity categories from the room form, keyed by member ID.
+    # When given, the deck first takes each member's best-ranked place in one of their own
+    # categories, so nobody's picks are missing from it; the rest of the deck follows the ranking.
+    member_categories: dict[str, list[str]] | None = Field(default=None, max_length=5)
 
 
 class RecommendationItem(BaseModel):
