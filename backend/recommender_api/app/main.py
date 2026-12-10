@@ -19,10 +19,13 @@ from sqlalchemy import bindparam, create_engine, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
 
+REPO_ROOT = Path(__file__).resolve().parents[3]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 from app.catalog import CatalogSnapshot, load_catalog
 from app.features import FEATURE_DIMENSION, FEATURE_SCHEMA_VERSION
 from app.ranking import (
-    COLD_START_RANKER_VERSION,
     RANKER_VERSION,
     score_candidates,
 )
@@ -34,14 +37,7 @@ from app.schemas import (
     RecommendationItem,
 )
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
-
-from models.group_personal_recommender_v1.production.scorer import fit_individual_model
-
-MODEL_MIN_VOTES = max(2, int(os.getenv("MODEL_MIN_VOTES", "20")))
-MODEL_LOGISTIC_C = float(os.getenv("MODEL_LOGISTIC_C", "3.0"))
+from models.group_personal_recommender_v1.production.scorer import update_individual_embedding
 
 
 def _database_url() -> str | None:
@@ -220,15 +216,17 @@ def recommendations(request: RecommendationRequest) -> RecommendationResponse:
                 return RecommendationResponse.model_validate(existing["response_json"])
 
             # Create one private neutral vector row for every newly seen user.
-            # A neutral vector is explicitly cold-start and is never treated as
-            # learned preference until the user's own votes fit a model.
+            # The neutral vector contributes an uninformative 0.5 probability;
+            # it becomes personalized only after this user's votes update it.
             profile_rows = [
                 {
                     "user_id": user_id,
                     "schema": FEATURE_SCHEMA_VERSION,
-                    "model": "individual_logistic_content_v1",
+                    "model": "experiment_person_embedding_online_sgd_v1",
                     "status": "cold_start",
-                    "regularization_c": MODEL_LOGISTIC_C,
+                    # Kept for the initial table contract; online updates use
+                    # the experiment's 0.08 learning rate, 8 steps, and 0.01 L2.
+                    "regularization_c": 3.0,
                     "coefficients": np.zeros(FEATURE_DIMENSION, dtype=float).tolist(),
                 }
                 for user_id in request.member_ids
@@ -255,13 +253,14 @@ def recommendations(request: RecommendationRequest) -> RecommendationResponse:
                 {"member_ids": request.member_ids, "schema": FEATURE_SCHEMA_VERSION},
             ).mappings()
             member_models = {row["user_id"]: dict(row) for row in model_rows}
-            ordered_indices, ranker_version, required_yes_count = score_candidates(
+            ordered_indices, mode, required_yes_count = score_candidates(
                 catalog,
                 member_models,
                 request.member_ids,
                 candidate_ids,
                 request.threshold,
                 request.deck_size,
+                int(fingerprint[:16], 16),
             )
             if not ordered_indices:
                 raise HTTPException(status_code=422, detail="No rankable activities")
@@ -273,7 +272,6 @@ def recommendations(request: RecommendationRequest) -> RecommendationResponse:
                 )
                 for position, index in enumerate(ordered_indices, start=1)
             ]
-            mode = "personalized" if ranker_version == RANKER_VERSION else "cold_start"
             response = RecommendationResponse(
                 room_id=request.room_id,
                 round_id=request.round_id,
@@ -281,7 +279,7 @@ def recommendations(request: RecommendationRequest) -> RecommendationResponse:
                 eligible_pool_size=len(candidate_ids),
                 required_yes_count=required_yes_count,
                 mode=mode,
-                ranker_version=ranker_version,
+                ranker_version=RANKER_VERSION,
                 feature_schema_version=FEATURE_SCHEMA_VERSION,
             )
             connection.execute(
@@ -294,7 +292,7 @@ def recommendations(request: RecommendationRequest) -> RecommendationResponse:
                     "round_id": request.round_id,
                     "fingerprint": fingerprint,
                     "response": json.dumps(response.model_dump()),
-                    "ranker": ranker_version,
+                    "ranker": RANKER_VERSION,
                 },
             )
             # Snapshot the exact item vector used at recommendation time. This
@@ -311,7 +309,7 @@ def recommendations(request: RecommendationRequest) -> RecommendationResponse:
                         "activity_id": item.activity_id,
                         "feature_schema_version": FEATURE_SCHEMA_VERSION,
                         "feature_snapshot": catalog.features[item_index].astype(float).tolist(),
-                        "ranker_version": ranker_version,
+                    "ranker_version": RANKER_VERSION,
                         "rank_position": item.position,
                     })
             connection.execute(
@@ -342,16 +340,38 @@ def recommendations(request: RecommendationRequest) -> RecommendationResponse:
     dependencies=[Depends(require_service_token)],
 )
 def feedback(request: FeedbackRequest) -> FeedbackResponse:
-    """Persist an explicit vote and rebuild only that person's model."""
+    """Persist an explicit vote and replay only that person's online updates."""
     db = _require_db()
     try:
         with db.begin() as connection:
+            connection.execute(
+                text("SELECT pg_advisory_xact_lock(hashtextextended(:lock_key, 0))"),
+                {"lock_key": f"user-model/{FEATURE_SCHEMA_VERSION}/{request.user_id}"},
+            )
             exposure = connection.execute(
+                text("""SELECT feature_schema_version
+                        FROM user_activity_exposures
+                        WHERE room_id=:room_id AND round_id=:round_id
+                          AND user_id=:user_id AND activity_id=:activity_id
+                        FOR UPDATE"""),
+                {
+                    "room_id": request.room_id,
+                    "round_id": request.round_id,
+                    "user_id": request.user_id,
+                    "activity_id": request.activity_id,
+                },
+            ).mappings().first()
+            if exposure is None:
+                raise HTTPException(status_code=404, detail="No matching activity exposure")
+            feature_schema_version = exposure["feature_schema_version"]
+            if feature_schema_version != FEATURE_SCHEMA_VERSION:
+                raise HTTPException(status_code=409, detail="Exposure uses an unsupported feature schema")
+
+            connection.execute(
                 text("""UPDATE user_activity_exposures
                         SET vote=:vote, voted_at=:voted_at
                         WHERE room_id=:room_id AND round_id=:round_id
-                          AND user_id=:user_id AND activity_id=:activity_id
-                        RETURNING feature_schema_version"""),
+                          AND user_id=:user_id AND activity_id=:activity_id"""),
                 {
                     "vote": request.vote,
                     "voted_at": datetime.now(timezone.utc),
@@ -360,89 +380,75 @@ def feedback(request: FeedbackRequest) -> FeedbackResponse:
                     "user_id": request.user_id,
                     "activity_id": request.activity_id,
                 },
-            ).first()
-            if exposure is None:
-                raise HTTPException(status_code=404, detail="No matching activity exposure")
-            feature_schema_version = exposure[0]
-            if feature_schema_version != FEATURE_SCHEMA_VERSION:
-                raise HTTPException(status_code=409, detail="Exposure uses an unsupported feature schema")
+            )
 
             rows = connection.execute(
-                text("""SELECT feature_snapshot, vote FROM user_activity_exposures
-                        WHERE user_id=:user_id AND feature_schema_version=:schema AND vote IS NOT NULL
-                        ORDER BY exposed_at, exposure_id"""),
+                text("""SELECT e.room_id, e.round_id, e.rank_position,
+                                   e.feature_snapshot, e.vote
+                        FROM user_activity_exposures AS e
+                        JOIN recommendation_decks AS d
+                          ON d.room_id=e.room_id AND d.round_id=e.round_id
+                        WHERE e.user_id=:user_id
+                          AND e.feature_schema_version=:schema
+                          AND e.vote IS NOT NULL
+                        ORDER BY d.created_at, d.room_id, d.round_id,
+                                 e.rank_position, e.exposed_at, e.exposure_id"""),
                 {"user_id": request.user_id, "schema": FEATURE_SCHEMA_VERSION},
-            ).all()
+            ).mappings().all()
             labeled_count = len(rows)
-            model_status = "cold_start"
-
-            if labeled_count >= MODEL_MIN_VOTES and len({bool(row.vote) for row in rows}) == 2:
-                x = np.asarray([row.feature_snapshot for row in rows], dtype=float)
-                y = np.asarray([int(row.vote) for row in rows], dtype=int)
-                fitted = fit_individual_model(
-                    x,
-                    y,
-                    regularization_c=MODEL_LOGISTIC_C,
-                    minimum_interactions=MODEL_MIN_VOTES,
-                    feature_schema_version=FEATURE_SCHEMA_VERSION,
-                )
-                if fitted is not None:
-                    connection.execute(
-                        text("""INSERT INTO user_preference_models
-                                    (user_id, feature_schema_version, model_version, model_status,
-                                     regularization_c, coefficients, intercept,
-                                     labeled_vote_count, updated_at)
-                                VALUES (:user_id, :schema, :model, 'trained', :c,
-                                        CAST(:coefficients AS DOUBLE PRECISION[]),
-                                        :intercept, :vote_count, :updated_at)
-                                ON CONFLICT (user_id, feature_schema_version) DO UPDATE SET
-                                    feature_schema_version=EXCLUDED.feature_schema_version,
-                                    model_version=EXCLUDED.model_version,
-                                    model_status=EXCLUDED.model_status,
-                                    regularization_c=EXCLUDED.regularization_c,
-                                    coefficients=EXCLUDED.coefficients,
-                                    intercept=EXCLUDED.intercept,
-                                    labeled_vote_count=EXCLUDED.labeled_vote_count,
-                                    updated_at=EXCLUDED.updated_at"""),
-                        {
-                            "user_id": request.user_id,
-                            "schema": FEATURE_SCHEMA_VERSION,
-                            "model": "individual_logistic_content_v1",
-                            "c": MODEL_LOGISTIC_C,
-                            "coefficients": fitted.coefficients.tolist(),
-                            "intercept": fitted.intercept,
-                            "vote_count": labeled_count,
-                            "updated_at": datetime.now(timezone.utc),
-                        },
+            coefficients = np.zeros(FEATURE_DIMENSION, dtype=np.float64)
+            intercept = 0.0
+            current_deck: tuple[str, str] | None = None
+            deck_features: list[list[float]] = []
+            deck_votes: list[int] = []
+            for row in rows:
+                deck_key = (row["room_id"], row["round_id"])
+                if current_deck is not None and deck_key != current_deck:
+                    coefficients, intercept = update_individual_embedding(
+                        coefficients, intercept,
+                        np.asarray(deck_features, dtype=np.float64),
+                        np.asarray(deck_votes, dtype=np.int64),
                     )
-                    model_status = "personalized"
-            else:
-                # A one-class/undersized history cannot support a current fit.
-                # Keep the user's separate row but reset it to a neutral,
-                # explicitly cold-start vector instead of using stale weights.
-                connection.execute(
-                    text("""INSERT INTO user_preference_models
-                                (user_id, feature_schema_version, model_version, model_status,
-                                 regularization_c, coefficients, intercept, labeled_vote_count)
-                            VALUES (:user_id, :schema, :model, 'cold_start', :c,
-                                    CAST(:coefficients AS DOUBLE PRECISION[]), 0.0, :vote_count)
-                            ON CONFLICT (user_id, feature_schema_version) DO UPDATE SET
-                                model_version=EXCLUDED.model_version,
-                                model_status='cold_start',
-                                regularization_c=EXCLUDED.regularization_c,
-                                coefficients=EXCLUDED.coefficients,
-                                intercept=0.0,
-                                labeled_vote_count=EXCLUDED.labeled_vote_count,
-                                updated_at=now()"""),
-                    {
-                        "user_id": request.user_id,
-                        "schema": FEATURE_SCHEMA_VERSION,
-                        "model": "individual_logistic_content_v1",
-                        "c": MODEL_LOGISTIC_C,
-                        "coefficients": np.zeros(FEATURE_DIMENSION, dtype=float).tolist(),
-                        "vote_count": labeled_count,
-                    },
+                    deck_features, deck_votes = [], []
+                current_deck = deck_key
+                deck_features.append(row["feature_snapshot"])
+                deck_votes.append(int(row["vote"]))
+            if deck_features:
+                coefficients, intercept = update_individual_embedding(
+                    coefficients, intercept,
+                    np.asarray(deck_features, dtype=np.float64),
+                    np.asarray(deck_votes, dtype=np.int64),
                 )
+
+            model_status = "trained" if labeled_count else "cold_start"
+            # The applied v1 migration requires this legacy batch-fit column.
+            # The online SGD update uses fixed experiment L2 decay (0.01).
+            connection.execute(
+                text("""INSERT INTO user_preference_models
+                            (user_id, feature_schema_version, model_version, model_status,
+                             regularization_c, coefficients, intercept,
+                             labeled_vote_count, updated_at)
+                        VALUES (:user_id, :schema, :model, :status, 3.0,
+                                CAST(:coefficients AS DOUBLE PRECISION[]),
+                                :intercept, :vote_count, :updated_at)
+                        ON CONFLICT (user_id, feature_schema_version) DO UPDATE SET
+                            model_version=EXCLUDED.model_version,
+                            model_status=EXCLUDED.model_status,
+                            coefficients=EXCLUDED.coefficients,
+                            intercept=EXCLUDED.intercept,
+                            labeled_vote_count=EXCLUDED.labeled_vote_count,
+                            updated_at=EXCLUDED.updated_at"""),
+                {
+                    "user_id": request.user_id,
+                    "schema": FEATURE_SCHEMA_VERSION,
+                    "model": "experiment_person_embedding_online_sgd_v1",
+                    "status": model_status,
+                    "coefficients": coefficients.tolist(),
+                    "intercept": intercept,
+                    "vote_count": labeled_count,
+                    "updated_at": datetime.now(timezone.utc),
+                },
+            )
 
             return FeedbackResponse(
                 status="recorded",

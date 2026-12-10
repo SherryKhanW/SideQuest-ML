@@ -1,0 +1,130 @@
+{
+  "benchmark": "real_activity_catalog_cold_start_synthetic_votes",
+  "seed": 20261209,
+  "activity_count": 47077,
+  "activity_feature_dimension": 21,
+  "simulated_users": 320,
+  "groups_evaluated": 1000,
+  "group_size": 4,
+  "agreement_threshold": 0.75,
+  "deck_size": 8,
+  "maximum_rounds": 5,
+  "warmup_interactions_per_user": 0,
+  "item_vectors_and_hard_filters": "reused from the selected real-catalog experiment",
+  "cold_start": "zero user vector and zero bias; first deck seeded random tie; update after each displayed deck",
+  "online_update": {
+    "steps": 8,
+    "learning_rate": 0.08,
+    "l2_decay": 0.01
+  },
+  "random": {
+    "policy": "random_same_feasible_pools",
+    "groups": 1000,
+    "agreement_3_of_4_by_round": {
+      "1": 0.162,
+      "2": 0.295,
+      "3": 0.394,
+      "4": 0.463,
+      "5": 0.528
+    },
+    "unanimous_by_round": {
+      "1": 0.011,
+      "2": 0.018,
+      "3": 0.023,
+      "4": 0.028,
+      "5": 0.033
+    },
+    "reached_3_of_4_by_round_5": 0.528,
+    "average_rounds_to_first_3_of_4_no_hit_equals_5": 3.686,
+    "average_activities_to_first_3_of_4_no_hit_equals_40": 29.488,
+    "average_activities_actually_shown": 29.488,
+    "average_explicit_votes": 117.952,
+    "acceptance_rate": 0.19484010416666667,
+    "all_members_first_time_group_sessions": {
+      "groups": 26,
+      "agreement_3_of_4_by_round": {
+        "1": 0.15384615384615385,
+        "2": 0.23076923076923078,
+        "3": 0.38461538461538464,
+        "4": 0.38461538461538464,
+        "5": 0.4230769230769231
+      },
+      "reached_3_of_4_by_round_5": 0.4230769230769231,
+      "average_rounds_to_first_3_of_4_no_hit_equals_5": 3.8461538461538463,
+      "average_activities_to_first_3_of_4_no_hit_equals_40": 30.76923076923077
+    },
+    "returning_member_group_sessions": {
+      "groups": 974,
+      "agreement_3_of_4_by_round": {
+        "1": 0.162217659137577,
+        "2": 0.29671457905544146,
+        "3": 0.3942505133470226,
+        "4": 0.4650924024640657,
+        "5": 0.5308008213552361
+      },
+      "reached_3_of_4_by_round_5": 0.5308008213552361,
+      "average_rounds_to_first_3_of_4_no_hit_equals_5": 3.6817248459958933,
+      "average_activities_to_first_3_of_4_no_hit_equals_40": 29.453798767967147
+    }
+  },
+  "learned": {
+    "policy": "cold_start_individual_online_sgd_product",
+    "groups": 1000,
+    "agreement_3_of_4_by_round": {
+      "1": 0.633,
+      "2": 0.793,
+      "3": 0.875,
+      "4": 0.909,
+      "5": 0.935
+    },
+    "unanimous_by_round": {
+      "1": 0.154,
+      "2": 0.173,
+      "3": 0.185,
+      "4": 0.189,
+      "5": 0.191
+    },
+    "reached_3_of_4_by_round_5": 0.935,
+    "average_rounds_to_first_3_of_4_no_hit_equals_5": 1.79,
+    "average_activities_to_first_3_of_4_no_hit_equals_40": 14.32,
+    "average_activities_actually_shown": 14.32,
+    "average_explicit_votes": 57.28,
+    "acceptance_rate": 0.4324296875,
+    "all_members_first_time_group_sessions": {
+      "groups": 26,
+      "agreement_3_of_4_by_round": {
+        "1": 0.15384615384615385,
+        "2": 0.4230769230769231,
+        "3": 0.6153846153846154,
+        "4": 0.8076923076923077,
+        "5": 0.8461538461538461
+      },
+      "reached_3_of_4_by_round_5": 0.8461538461538461,
+      "average_rounds_to_first_3_of_4_no_hit_equals_5": 3.0,
+      "average_activities_to_first_3_of_4_no_hit_equals_40": 24.0
+    },
+    "returning_member_group_sessions": {
+      "groups": 974,
+      "agreement_3_of_4_by_round": {
+        "1": 0.6457905544147844,
+        "2": 0.8028747433264887,
+        "3": 0.8819301848049281,
+        "4": 0.9117043121149897,
+        "5": 0.9373716632443532
+      },
+      "reached_3_of_4_by_round_5": 0.9373716632443532,
+      "average_rounds_to_first_3_of_4_no_hit_equals_5": 1.757700205338809,
+      "average_activities_to_first_3_of_4_no_hit_equals_40": 14.061601642710473
+    }
+  },
+  "lift_over_random": {
+    "agreement_percentage_points": 40.7,
+    "rounds_saved": 1.896,
+    "activities_saved": 15.168
+  },
+  "limitations": [
+    "Votes are synthetic and generated from the simulator's feature-based hidden preferences.",
+    "This cold-start run has zero warm-up votes and is not comparable to the warm-start headline results.",
+    "The selected group score still optimizes the experiment's product objective; 75% is the app stop rule."
+  ]
+}

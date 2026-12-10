@@ -4,9 +4,9 @@ This folder is the curated handoff for the current per-person group recommender 
 
 ## What the model is
 
-The recommender keeps a separate preference model for every participant. It does not construct or learn a shared group preference vector. Each person has a parameter vector over activity features; the group ranker combines the individual Yes probabilities for each candidate. The saved benchmark currently optimizes the probability of unanimous agreement. The production-preparation scorer in `production/` instead supports a configurable vote threshold, including the MVP default of 75%.
+The recommender keeps a separate preference model for every participant. It does not construct or learn a shared group preference vector. Each person has a parameter vector over activity features; the group ranker combines the individual Yes probabilities for each candidate. The selected experiment ranks by the product of member Yes probabilities to favor unanimity. The app's 75% Yes requirement remains the quest stopping rule.
 
-Precisely, the activity representation \(x_i\) is a fixed, content-based vector built from the catalog; it is not a trainable activity-ID embedding. The per-person coefficient vector \(\theta_u\) is learned from that person's votes. This is a personalized linear/logistic content recommender, not collaborative filtering or a jointly trained two-tower model. That choice lets the simulator use real catalog attributes without pretending we have real interaction data to learn item-ID vectors. The production scorer follows the same content-based form using the app's own versioned features.
+Precisely, the activity representation \(x_i\) is a fixed, content-based vector built from the catalog; it is not a trainable activity-ID embedding. It is the experiment's 13 category/attribute values plus 8 PCA aspects projected from structured and text-derived inputs, standardized over the full experiment catalog and L2-normalized. The per-person coefficient vector \(\theta_u\) is learned from that person's votes. This is a personalized linear/logistic content recommender, not collaborative filtering or a jointly trained two-tower model. The production API uses the same vectors and scoring/update math, but real users start from zero instead of receiving the simulation's warm-up training history.
 
 For person \(u\), activity feature vector \(x_i\), coefficients \(\theta_u\), and bias \(b_u\), the individual probability is
 
@@ -21,14 +21,11 @@ The benchmark's unanimous score is
 S_{\mathrm{all}}(i\mid G)=\prod_{u\in G}p_{ui},
 \]
 
-computed in log space for numerical stability. For an MVP threshold requiring at least \(k=\lceil 0.75|G|\rceil\) Yes votes, `production/scorer.py` computes the Poisson-binomial tail
-
-\[
-S_k(i\mid G)=P\!\left(\sum_{u\in G}Y_{ui}\geq k\right),
-\quad Y_{ui}\sim\operatorname{Bernoulli}(p_{ui}),
-\]
-
-using a small dynamic program. This assumes member responses are conditionally independent given an activity. Its output is a useful ranking score, but it is a calibrated probability only after individual calibration and the dependence assumption have been checked on real data.
+computed in log space for numerical stability. The production replica keeps
+this same product score; the app's 75% Yes threshold is a separate stopping
+rule. A zero-warm-up synthetic simulation now evaluates that production
+learning path, but it does not establish real-user performance or make the
+warm-start headline results applicable to the app.
 
 ## Experiment and data boundary
 
@@ -45,7 +42,7 @@ The *people and preference labels are simulated*, not collected from app users. 
 
 The benchmark's labels are generated from the same feature family used by its recommender. This is a controlled simulation and a useful implementation comparison; it is not evidence that the same performance will transfer to real people. No real user preference embeddings or production-ready weights are included.
 
-The app's current v1 activity schema also has 21 columns, but it is **not the same schema**: it uses 12 category values, price, and 8 vibe values. Equal width does not mean feature compatibility. Do not load the experiment coefficients into the app. A versioned production feature adapter and real feedback are required.
+The live app catalog contains 46,195 places, all of which match experiment vectors in the shared activity-feature cache. The experiment cache also has 882 events, but they are absent from the current app catalog. Do not load synthetic user coefficients into real accounts; production users start with their own zero vector and learn from their own explicit votes.
 
 ## Headline results
 
@@ -91,14 +88,50 @@ The four-seed agreement is lower than the 1,000-group headline run. Treat the va
 - [`experiments/simulation/run_seed_sweep.py`](experiments/simulation/run_seed_sweep.py): script to reproduce a multi-seed sweep.
 - [`experiments/simulation/results/`](experiments/simulation/results/): immutable JSON snapshots of reported runs.
 - [`production/README.md`](production/README.md): integration contract and current limitations.
-- [`production/scorer.py`](production/scorer.py): framework-independent per-person logistic fit and group-threshold ranking utilities.
+- [`production/scorer.py`](production/scorer.py): experiment-matched individual online SGD update and product scorer.
+- [`experiments/simulation/run_cold_start_benchmark.py`](experiments/simulation/run_cold_start_benchmark.py) and [`experiments/simulation/results/cold_start_seed_20261209.json`](experiments/simulation/results/cold_start_seed_20261209.json): zero-warm-up production-path simulation and full metrics.
 
 The large catalog, raw source records, and generated feature cache are intentionally not duplicated here. The experiment runner reuses the existing `sq_form_embed` implementation and cache; see the experiment README for environment variables and prerequisites.
 
-## Production decision and next evidence needed
+## Production decision and cold-start simulation
 
 For the MVP, retain each user's votes against the exact activities they were shown. Fit or update that user's preference model only from their own observed Yes/No votes; an activity a user has not voted on is not a No. Store model schema version and update timestamp. Keep the trip-preference form as analytics/logging only, consistent with the current product decision. Enforce feasibility filters before ranking.
 
-Use the 75% threshold ranker only when each member has enough real feedback for a defensible individual model. Until then, route to an explicit cold-start ranking policy. The current scorer signals this by returning `None` when any group member lacks a fitted model; the app must decide and implement the fallback.
+Production begins at cold start: each user's vector and bias start at zero, so
+the first deck is a seeded randomized tie over the feasible pool. After each
+deck's explicit votes, the API applies the experiment's eight-step logistic
+SGD update separately to each member. No member's votes update another
+member's vector; there is no group embedding and no synthetic warm-start.
 
-Before claiming production quality, collect opt-in interaction data, split evaluation by person and time, evaluate individual discrimination and probability calibration, evaluate 75%-agreement and time-to-agreement against a random and a simple non-personalized baseline, and test cold-start behavior. Tune regularization and minimum history on training/validation users only. Then compare recommendation quality and fairness across group sizes and constraint combinations. No production threshold, minimum history, calibration method, or deployment weights have been validated on real users yet.
+The experiment's headline results include 80 synthetic warm-up votes per user;
+they are not expected production performance for cold-start users. A separate
+zero-warm-up simulation now evaluates the production learning path. In this
+run, all 320 synthetic people start with zero vectors, votes update only the
+individual who cast them, and people retain their learned vectors across group
+sessions. The experiment's real 47,077-item catalog features and feasibility
+filters are reused. There are 1,000 four-person sessions, eight activities per
+round, five rounds maximum, and the app's 3-of-4 stop condition.
+
+| Cold-start metric | Random | Learned online |
+| --- | ---: | ---: |
+| 3-of-4 agreement by round 5 | 52.8% | 93.5% |
+| Average rounds to first 3-of-4 Yes (no hit = 5) | 3.686 | 1.790 |
+| Average activities to first 3-of-4 Yes (no hit = 40) | 29.488 | 14.320 |
+| Unanimous agreement by round 5 | 3.3% | 19.1% |
+
+The learned policy saves 1.896 rounds and 15.168 shown activities on average
+in this simulator. The first-time cohort, defined as sessions where all four
+people have never appeared in an earlier simulated group, contains only 26
+groups: 3-of-4 by round 5 is 42.3% random versus 84.6% learned, with 3.846
+versus 3.000 average rounds (miss = 5). That small cohort is noisy. Round-one
+results are paired: both policies use the same random first deck because all
+new user scores are tied.
+
+These are synthetic votes generated from feature-based hidden preferences,
+not real-user results. Returning groups benefit from each person's votes in
+earlier sessions. The simulator is favorable to this content model, so these
+numbers establish an implementation/evaluation baseline, not expected app
+performance. Collect consented real votes and evaluate by person and time;
+measure individual discrimination/calibration and agreement/time-to-agreement
+against random and non-personalized baselines across group sizes and hard
+constraint combinations.
