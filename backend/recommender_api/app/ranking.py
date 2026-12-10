@@ -15,6 +15,49 @@ from models.group_personal_recommender_v1.production.scorer import (
 )
 
 RANKER_VERSION = "experiment_individual_logistic_product_v1"
+MEMBER_COVER_SUFFIX = "+member_cover_v1"
+
+
+def cover_members(
+    ranked: list[int],
+    category_of: dict[int, str | None],
+    member_ids: list[str],
+    member_categories: dict[str, list[str]] | None,
+    deck_size: int,
+) -> list[int]:
+    """Choose a deck that holds at least one place from each member's chosen categories.
+
+    ``ranked`` is the full group ranking, best first. Each member who chose categories gets the
+    best-ranked place in one of them (members with the fewest such places go first, so a scarce
+    pick isn't crowded out). The remaining slots follow the ranking, and the deck keeps rank order.
+    A member is skipped if the pool has nothing in their categories or the deck is already full.
+    """
+    if not member_categories:
+        return ranked[:deck_size]
+    rank_of = {index: position for position, index in enumerate(ranked)}
+    wanted = []
+    for order, member_id in enumerate(member_ids):
+        categories = set(member_categories.get(member_id) or [])
+        if not categories:
+            continue
+        matches = [index for index in ranked if category_of.get(index) in categories]
+        if matches:
+            wanted.append((len(matches), order, categories, matches))
+    wanted.sort(key=lambda item: (item[0], item[1]))
+
+    picked: list[int] = []
+    for _, _, categories, matches in wanted:
+        if len(picked) >= deck_size:
+            break
+        if any(category_of.get(index) in categories for index in picked):
+            continue   # an earlier pick already covers this member
+        picked.append(matches[0])
+    chosen = set(picked)
+    for index in ranked:
+        if len(chosen) >= deck_size:
+            break
+        chosen.add(index)
+    return sorted(chosen, key=rank_of.__getitem__)
 
 
 def score_candidates(
@@ -25,6 +68,7 @@ def score_candidates(
     threshold: float,
     deck_size: int,
     tie_break_seed: int,
+    member_categories: dict[str, list[str]] | None = None,
 ) -> tuple[list[int], str, int]:
     """Rank exact-schema items using one separate embedding per member.
 
@@ -73,6 +117,11 @@ def score_candidates(
         feature_schema_version=FEATURE_SCHEMA_VERSION,
         tie_break_seed=tie_break_seed,
     )
-    ordered = [candidate_indices[row["candidate_index"]] for row in ranked[:deck_size]]
+    ranked_indices = [candidate_indices[row["candidate_index"]] for row in ranked]
+    if member_categories:
+        category_of = {index: catalog.rows[index].get("activity_category") for index in ranked_indices}
+        ordered = cover_members(ranked_indices, category_of, member_ids, member_categories, deck_size)
+    else:
+        ordered = ranked_indices[:deck_size]
     mode = "personalized" if any_feedback else "cold_start"
     return ordered, mode, needed
