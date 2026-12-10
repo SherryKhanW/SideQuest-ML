@@ -63,11 +63,11 @@ The response contains ordered activity IDs, an opaque ranker/model version, and 
 
 `PUT /internal/v1/feedback` — after the room backend accepts a participant's explicit vote, it forwards `{room_id, round_id, user_id, activity_id, vote}`. FastAPI verifies that the item was exposed to that user in that round, updates the event idempotently, then refits only that user's logistic model once the configurable minimum number of votes (default 20) and both vote classes are present. Unknown/unshown activities are rejected; unseen items never become negatives. Service-to-service authentication protects both internal routes and authenticates the app backend, not the end user.
 
-Operational routes are `GET /health`, `GET /ready`, and `GET /v1/catalog/status`. The catalog-status route returns only counts and cache metadata. Readiness stays false until both the catalog and the draft model-storage migration are present.
+Operational routes are `GET /health`, `GET /ready`, and `GET /v1/catalog/status`. The catalog-status route returns only counts and cache metadata. Readiness stays false until both the catalog and model-storage tables are present.
 
 ### New Postgres model tables
 
-`migrations/001_preference_storage.sql` is a **draft, not applied**. It defines:
+`migrations/001_preference_storage.sql` defines:
 
 - `recommendation_decks`: idempotent room/round deck snapshots so request retries return the same ordered activities.
 - `user_activity_exposures`: one row per participant/activity exposure in a round, with nullable vote. This is the source for reconstructing observed training data; an unvoted row remains unlabeled.
@@ -75,7 +75,9 @@ Operational routes are `GET /health`, `GET /ready`, and `GET /v1/catalog/status`
 
 The exposure row stores the exact feature vector used for that item at exposure time. This prevents catalog updates from silently changing the features behind older votes.
 
-There is no user-vector nearest-neighbor query, so coefficients are stored as a native Postgres `DOUBLE PRECISION[]`, not as a pgvector column. The first migration intentionally has no foreign key to `places_catalog`: that table currently lacks an enforced activity key and the existing import script replaces it. We should repair the catalog import/identity contract before adding that FK. Do not execute this draft against the live DB until the app team has agreed identifier formats and migration ownership.
+There is no user-vector nearest-neighbor query, so coefficients are stored as a native Postgres `DOUBLE PRECISION[]`, not as a pgvector column. The first migration intentionally has no foreign key to `places_catalog`: that table currently lacks an enforced activity key and the existing import script replaces it. We should repair the catalog import/identity contract before adding that FK.
+
+The initial migration was applied transactionally to the SideQuest Railway production database on 2026-12-09. It created the three model-owned tables and indexes without changing `places_catalog`. Do not rerun it against that database; future schema changes should use a follow-up migration.
 
 ## Folder contents and local run
 
@@ -98,6 +100,21 @@ same token in the Flask app's ignored `.env` with
 `RECOMMENDER_BASE_URL=http://127.0.0.1:8000`. Never commit either `.env`.
 For Railway, use service variables instead of uploading a local `.env` file.
 
-`GET /health` reports process liveness. On startup, the service reads the existing `public.places_catalog` into a process-local cache and encodes each modelable activity with the app's checked-in feature specification. The recommendation and feedback routes are implemented, but they require the reviewed migration before use. The feature representation is now explicit and versioned; its suitability and minimum-history/regularization settings still need offline evaluation on real pilot votes. Configure a long random `RECOMMENDER_SERVICE_TOKEN` shared only between the web backend and this service.
+`GET /health` reports process liveness. On startup, the service reads the existing `public.places_catalog` into a process-local cache and encodes each modelable activity with the app's checked-in feature specification. The recommendation and feedback routes are deployed and their storage migration is applied. The feature representation is explicit and versioned; its suitability and minimum-history/regularization settings still need evaluation on real pilot votes. Configure a long random `RECOMMENDER_SERVICE_TOKEN` shared only between the web backend and this service.
 
 Set `DATABASE_URL` using Railway's reference variable/secret configuration. Never commit the actual value. The example `.env.example` is deliberately non-secret.
+
+## Railway deployment and smoke-test results
+
+The FastAPI service is deployed in the existing `sidequest` Railway project as `recommender-api`:
+
+- Base URL: `https://recommender-api-production-03dc7e98.up.railway.app`
+- `GET /health`: returns `{"status":"ok"}`.
+- `GET /ready`: returns `status=ready`; all 46,195 catalog rows are cached under `sidequest_personal_content_21_v1` (21 features).
+- `GET /v1/catalog/status`: operational counts and cache metadata only.
+- The service uses Railway's `Postgres.DATABASE_URL` variable reference and a private `RECOMMENDER_SERVICE_TOKEN`.
+- Railway routes the generated domain to port 8080, matching the injected `$PORT` at runtime.
+
+The 2026-12-09 end-to-end smoke checks used unique temporary room/user IDs and real catalog item IDs. They verified that missing service credentials receive 401, an eligible pool produces an 8-item cold-start deck, retrying a room/round returns the identical deck, and a submitted explicit vote is stored. A separate learning check submitted 20 temporary Yes/No labels for each of two test users, verified that both users reached `trained`, confirmed their coefficient vectors differed, and saw the next deck switch to `personalized`. All temporary deck, exposure, and user-model rows from both checks were deleted afterward. These are integration and plumbing checks using synthetic test votes; they are not evidence that the learned ranker improves real user outcomes or that its probabilities are calibrated.
+
+For the SideQuest room backend, configure Railway `RECOMMENDER_BASE_URL` to the base URL above and set the same private `RECOMMENDER_SERVICE_TOKEN` on the Flask service. The model API expects the Flask backend to send authenticated requests to `/internal/v1/recommendations` and `/internal/v1/feedback`. The browser must continue to call Flask rather than this model service directly. The deployed service has not yet been wired into room voting; that remains the app integration task.

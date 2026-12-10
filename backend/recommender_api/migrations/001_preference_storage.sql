@@ -1,6 +1,5 @@
--- Draft schema for the recommender service.
--- Apply through the team's migration process after agreeing app/backend IDs.
--- This file has NOT been run against Railway.
+-- Initial schema for the recommender service.
+-- Applied to the SideQuest Railway production database on 2026-12-09.
 
 CREATE TABLE recommendation_decks (
     room_id TEXT NOT NULL,
